@@ -130,40 +130,40 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│                       DATA INGESTION                          │
-│  • Twitter/X scraper + image downloader (fix needed)          │
-│  • Metadata store: user_id, post_id, time, image_url/path     │
+│                       DATA INGESTION                         │
+│  • Twitter/X scraper + image downloader (fix needed)         │
+│  • Metadata store: user_id, post_id, time, image_url/path    │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                       EMBEDDING LAYER                          │
-│  • Image encoder (CLIP-style) → vector embeddings             │
-│  • Persist vectors + mapping to image_id/user_id/time         │
+│                       EMBEDDING LAYER                        │
+│  • Image encoder (CLIP-style) → vector embeddings            │
+│  • Persist vectors + mapping to image_id/user_id/time        │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                 SIMILARITY SEARCH (ANN)                        │
-│  • FAISS/HNSW index                                            │
-│  • Query top-k neighbors per image                             │
-│  • Filter by time window (≤ 2 days)                            │
+│                 SIMILARITY SEARCH (ANN)                      │
+│  • FAISS/HNSW index                                          │
+│  • Query top-k neighbors per image                           │
+│  • Filter by time window (≤ 2 days)                          │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                    USER GRAPH CONSTRUCTION                     │
-│  • Users = nodes                                               │
-│  • Edge(u,v) = aggregated evidence of repeated similar images  │
+│                    USER GRAPH CONSTRUCTION                   │
+│  • Users = nodes                                             │
+│  • Edge(u,v) = aggregated evidence of repeated similar images│
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                  PRUNING + CLUSTER DETECTION                   │
-│  • edge thresholding + optional centrality pruning             │
-│  • community detection (Leiden/Louvain)                        │
+│                  PRUNING + CLUSTER DETECTION                 │
+│  • edge thresholding + optional centrality pruning           │
+│  • community detection (Leiden/Louvain)                      │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                         OUTPUTS                                │
-│  • ranked clusters + example reused images                     │
-│  • stats + evaluation + paper figures                          │
+│                         OUTPUTS                              │
+│  • ranked clusters + example reused images                   │
+│  • stats + evaluation + paper figures                        │
 └──────────────────────────────────────────────────────────────┘
 ```
 
