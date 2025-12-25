@@ -88,6 +88,15 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 
 ## 🚀 Project Plan / Milestones
 
+### Workstreams (Baseline + Ablations)
+- **Bryan (baseline):** **CLIP + FAISS** for scalable image/video similarity.
+- **Vito (ablation track):** **DINOv2 + HNSW** to test robustness vs the CLIP baseline.
+- **Paper-facing goal:** run ablations to justify design choices with evidence:
+  - **Encoder ablation:** CLIP vs DINOv2
+  - **ANN ablation:** FAISS Flat vs FAISS IVF vs HNSW
+
+
+
 ### Phase 0 — Repo + Setup
 - [ ] Create repo structure, environment, configs
 - [ ] Define dataset schema (posts + images + timestamps)
@@ -97,13 +106,18 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 - [ ] Store: `user_id`, `post_id`, `timestamp`, `image_url`, `local_path`
 
 ### Phase 2 — Embeddings
-- [ ] Choose image embedding model (CLIP-style baseline)
-- [ ] Batch embed all images → store vectors
+- [ ] Implement **image embeddings**
+  - **Baseline (Bryan):** CLIP-style encoder → image vectors
+  - **Ablation (Vito):** DINOv2 encoder → image vectors
+- [ ] Implement **video embeddings** (v1)
+  - Sample frames/keyframes → embed frames (CLIP) → pool to a single video vector
+- [ ] Batch embed all media → **persist vectors** + metadata mapping
 
 ### Phase 3 — Similarity Search (ANN)
-- [ ] Build ANN index (FAISS/HNSW)
-- [ ] For each image, retrieve top-k nearest neighbors
-- [ ] Enforce **2-day time window** candidate filter
+- [ ] **Baseline:** FAISS index for top-k nearest neighbors
+- [ ] **Ablation:** compare FAISS **Flat vs IVF vs HNSW** (and/or HNSWlib)
+- [ ] Enforce **2-day sliding window** to reduce compute + focus on likely coordination
+- [ ] Retrieve top-k neighbors per media item → keep above similarity threshold
 
 ### Phase 4 — Build User Similarity Graph
 - [ ] Convert image matches into user-user edges
@@ -130,40 +144,41 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│                       DATA INGESTION                         │
-│  • Twitter/X scraper + image downloader (fix needed)         │
-│  • Metadata store: user_id, post_id, time, image_url/path    │
+│                       DATA INGESTION                          │
+│  • Twitter/X scraper + image downloader (fix needed)          │
+│  • Metadata store: user_id, post_id, time, image_url/path     │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                       EMBEDDING LAYER                        │
-│  • Image encoder (CLIP-style) → vector embeddings            │
-│  • Persist vectors + mapping to image_id/user_id/time        │
+│                       EMBEDDING LAYER                          │
+│  • **Images:** CLIP (baseline) + DINOv2 (ablation) → vectors  │
+│  • **Videos (v1):** sample frames → CLIP → pooled vectors     │
+│  • Persist vectors + mapping to media_id/user_id/time          │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                 SIMILARITY SEARCH (ANN)                      │
-│  • FAISS/HNSW index                                          │
-│  • Query top-k neighbors per image                           │
-│  • Filter by time window (≤ 2 days)                          │
+│                 SIMILARITY SEARCH (ANN)                        │
+│  • FAISS/HNSW index                                            │
+│  • Query top-k neighbors per image                             │
+│  • Filter by time window (≤ 2 days)                            │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                    USER GRAPH CONSTRUCTION                   │
-│  • Users = nodes                                             │
-│  • Edge(u,v) = aggregated evidence of repeated similar images│
+│                    USER GRAPH CONSTRUCTION                     │
+│  • Users = nodes                                               │
+│  • Edge(u,v) = aggregated evidence of repeated similar images  │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                  PRUNING + CLUSTER DETECTION                 │
-│  • edge thresholding + optional centrality pruning           │
-│  • community detection (Leiden/Louvain)                      │
+│                  PRUNING + CLUSTER DETECTION                   │
+│  • edge thresholding + optional centrality pruning             │
+│  • community detection (Leiden/Louvain)                        │
 └───────────────────────────────┬──────────────────────────────┘
                                 │
 ┌───────────────────────────────▼──────────────────────────────┐
-│                         OUTPUTS                              │
-│  • ranked clusters + example reused images                   │
-│  • stats + evaluation + paper figures                        │
+│                         OUTPUTS                                │
+│  • ranked clusters + example reused images                     │
+│  • stats + evaluation + paper figures                          │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -184,23 +199,39 @@ Minimum schema:
 }
 ```
 
-### 2) Convert images → embeddings
+### 2) Convert media → embeddings
+
+**Image workflow**
+- Encode each image with **CLIP** (baseline) and **DINOv2** (ablation)
+- Normalize vectors (for cosine similarity)
+
+**Video workflow (v1)**
+- Sample frames/keyframes (e.g., fixed FPS or N evenly spaced frames)
+- Encode frames with **CLIP** → pool (mean/top-k mean) → one vector per video
+
 Store:
 
 ```json
 {
-  "image_id": "string",
+  "media_id": "string",
+  "media_type": "image|video",
   "user_id": "string",
+  "post_id": "string",
   "timestamp_utc": "ISO-8601",
   "embedding": [0.0123, -0.044, ...]
 }
 ```
 
-### 3) Find similar images (with time window)
-For image A at time t:
-1. Query ANN index → get candidate neighbors
-2. Filter candidates where `abs(t - t_neighbor) <= 2 days`
-3. Keep matches above similarity threshold
+### 3) Find similar media (with time window)
+For a media item at time *t*:
+1. Query **FAISS** for top-k nearest neighbors (cosine / inner-product on normalized vectors)
+2. Filter to candidates where `abs(t - t_neighbor) <= 2 days`
+3. Keep matches above a similarity threshold
+
+**Ablations**
+- Encoders: CLIP vs DINOv2
+- ANN indexes: FAISS Flat vs FAISS IVF vs HNSW
+
 
 ### 4) Turn image matches into user edges
 For each matched image pair (A,B):
@@ -242,6 +273,21 @@ Then run community detection to get clusters.
 
 ---
 
+
+## 🔁 Ablation Plan (What We’ll Compare)
+
+We will justify our design choices with controlled comparisons:
+
+- **Encoder ablation (representation quality):**
+  - **CLIP** vs **DINOv2** on the same media set
+- **ANN ablation (retrieval/scalability):**
+  - **FAISS Flat** vs **FAISS IVF** vs **HNSW** on the same embeddings
+
+**Baseline vs comparison track**
+
+- **Bryan:** CLIP + FAISS (baseline)
+- **Vito:** DINOv2 + HNSW (comparison)
+
 ## 🌎 Example Impact Scenario (Political Coordination)
 
 Imagine a coordinated campaign distributes the same poster/meme template to many accounts.
@@ -262,10 +308,14 @@ This supports election integrity and influence-operations research by turning �
 ### Python / ML
 - Python 3.x
 - PyTorch
-- CLIP-style encoder for embeddings
+- **CLIP / OpenCLIP** (baseline image + frame embeddings)
+- **DINOv2** (ablation encoder)
 
 ### Similarity Search
-- FAISS (or HNSWlib)
+- **FAISS** (baseline)
+  - Index variants for ablation: **Flat**, **IVF**, **HNSW**
+- Optional: **HNSWlib** (if we want an external HNSW comparison)
+
 
 ### Graph + Clustering
 - networkx / igraph
