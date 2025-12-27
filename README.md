@@ -209,18 +209,13 @@ Minimum schema:
 - Sample frames/keyframes (e.g., fixed FPS or N evenly spaced frames)
 - Encode frames with **CLIP** → pool (mean/top-k mean) → one vector per video
 
-Store:
-
-```json
-{
-  "media_id": "string",
-  "media_type": "image|video",
-  "user_id": "string",
-  "post_id": "string",
-  "timestamp_utc": "ISO-8601",
-  "embedding": [0.0123, -0.044, ...]
-}
-```
+**Storage (Phase 2 output):**
+- **Location**: `output/embeddings/image/CLIP/`
+- **Format**: Sharded `.npy` files (embeddings) + `.parquet` files (metadata)
+- **Schema**:
+  - Embeddings: float32 arrays, shape `(N, 768)` for CLIP ViT-L/14
+  - Metadata: `media_id`, `user_id`, `post_id`, `timestamp_utc`, `image_path`, `shard_id`, `embedding_idx`
+- **See**: `embeddings/image/CLIP/README.md` for detailed documentation
 
 ### 3) Find similar media (with time window)
 For a media item at time *t*:
@@ -300,6 +295,48 @@ Co-Image would:
 3. cluster the resulting user network into communities that likely represent coordinated amplification.
 
 This supports election integrity and influence-operations research by turning “suspected coordination” into measurable, reproducible evidence.
+
+---
+
+## 📁 Project Structure
+
+The project is organized to separate code, input data, and output data:
+
+```
+mona-lisa-image-similarity/
+├── input_data/              # Input data (scraper outputs, test images)
+├── output/                  # All pipeline outputs organized by phase
+│   ├── embeddings/          # Phase 2: Embedding outputs
+│   │   └── image/
+│   │       └── CLIP/         # CLIP embeddings (.npy, .parquet files)
+│   ├── similarity_search/    # Phase 3: Similarity search results
+│   └── graphs/              # Phase 4-5: User graphs and clusters
+├── embeddings/               # Phase 2: Embedding code
+│   ├── image/
+│   │   ├── CLIP/            # CLIP encoder implementation
+│   │   └── DINOv2/          # DINOv2 encoder (ablation)
+│   └── cli.py               # CLI for generating embeddings
+├── similarity_search/        # Phase 3: Similarity search code
+│   ├── FAISS/               # FAISS implementation
+│   └── HNSW/                # HNSW implementation
+└── README.md                # This file
+```
+
+### Output Organization
+
+**Phase 2 - Embeddings:**
+- **Location**: `output/embeddings/image/CLIP/`
+- **Files**:
+  - `embeddings_XXXX.npy`: Binary NumPy arrays with embedding vectors
+  - `metadata_XXXX.parquet`: Metadata (user_id, post_id, timestamp, etc.)
+  - `index.parquet`: Lookup table for fast embedding retrieval
+- **Format**: Sharded by count (default: 10,000 embeddings per shard)
+
+This structure keeps code separate from data and makes it easy to:
+- Run multiple experiments with different datasets
+- Clean outputs without affecting code
+- Share outputs without sharing code
+- Organize outputs by pipeline phase
 
 ---
 
