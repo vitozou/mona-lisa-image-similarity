@@ -135,6 +135,9 @@ class ShardManager:
         # Save index
         self._save_index()
         
+        # Save shard manifest (for efficient Phase 3 lookup)
+        self._save_shard_manifest()
+        
         # Reset buffers
         self.current_embeddings = []
         self.current_metadata = []
@@ -158,6 +161,48 @@ class ShardManager:
         index_df = pd.DataFrame(index_data)
         index_path = self.output_dir / "index.parquet"
         index_df.to_parquet(index_path, index=False)
+    
+    def _save_shard_manifest(self):
+        """Save/update shard manifest with time bounds for efficient Phase 3 lookup."""
+        manifest_path = self.output_dir / "shard_manifest.parquet"
+        
+        # Load existing manifest or create new
+        if manifest_path.exists():
+            manifest = pd.read_parquet(manifest_path)
+        else:
+            manifest = pd.DataFrame(columns=[
+                'shard_id', 'embeddings_file', 'metadata_file',
+                'min_timestamp', 'max_timestamp', 'row_count'
+            ])
+        
+        # Compute time bounds for current shard
+        if not self.current_metadata:
+            return  # No data to save
+        
+        metadata_df = pd.DataFrame(self.current_metadata)
+        timestamps = pd.to_datetime(metadata_df['timestamp_utc'])
+        min_ts = timestamps.min()
+        max_ts = timestamps.max()
+        row_count = len(metadata_df)
+        
+        # Add/update entry
+        embeddings_file = f"embeddings_{self.current_shard_id:04d}.npy"
+        metadata_file = f"metadata_{self.current_shard_id:04d}.parquet"
+        
+        new_entry = pd.DataFrame([{
+            'shard_id': self.current_shard_id,
+            'embeddings_file': embeddings_file,
+            'metadata_file': metadata_file,
+            'min_timestamp': min_ts,
+            'max_timestamp': max_ts,
+            'row_count': row_count
+        }])
+        
+        # Remove old entry if exists, append new
+        manifest = manifest[manifest['shard_id'] != self.current_shard_id]
+        manifest = pd.concat([manifest, new_entry], ignore_index=True)
+        manifest.to_parquet(manifest_path, index=False)
+        logger.info(f"Updated shard manifest: shard {self.current_shard_id} ({row_count} rows, {min_ts} to {max_ts})")
     
     def add_embeddings(
         self,
