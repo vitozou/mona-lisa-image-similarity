@@ -210,3 +210,4 @@ class WindowIndexer:
         
         return pairs_df
 
+
