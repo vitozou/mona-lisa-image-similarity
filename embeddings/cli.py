@@ -83,7 +83,15 @@ def main():
         '--model-name',
         type=str,
         default='ViT-L/14',
-        help='CLIP model name (default: ViT-L/14)'
+        help='Model name (CLIP: ViT-L/14, DINOv2: facebook/dinov2-base)'
+    )
+    
+    parser.add_argument(
+        '--encoder',
+        type=str,
+        choices=['clip', 'dinov2'],
+        default='clip',
+        help='Encoder to use (default: clip)'
     )
     
     args = parser.parse_args()
@@ -107,13 +115,33 @@ def main():
     
     logger.info(f"Loaded {len(df)} records")
     
-    # Initialize encoder
-    logger.info("Initializing CLIP encoder...")
-    encoder = CLIPImageEncoder(
-        model_name=args.model_name,
-        device=args.device,
-        batch_size=args.batch_size
-    )
+    # Determine model name defaults based on encoder
+    model_name = args.model_name
+    if args.encoder == 'dinov2' and model_name == 'ViT-L/14':
+        # User didn't override model_name, use DINOv2 default
+        model_name = 'facebook/dinov2-base'
+    
+    # Update output directory if using default and encoder is dinov2
+    if args.output_dir == 'output/embeddings/image/CLIP/' and args.encoder == 'dinov2':
+        output_dir = Path('output/embeddings/image/DINOv2/')
+        output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Initialize encoder based on selection
+    if args.encoder == 'clip':
+        logger.info(f"Initializing CLIP encoder with model: {model_name}")
+        encoder = CLIPImageEncoder(
+            model_name=model_name,
+            device=args.device,
+            batch_size=args.batch_size
+        )
+    else:  # dinov2
+        from embeddings.image.DINOv2.encoder import DINOv2ImageEncoder
+        logger.info(f"Initializing DINOv2 encoder with model: {model_name}")
+        encoder = DINOv2ImageEncoder(
+            model_name=model_name,
+            device=args.device,
+            batch_size=args.batch_size
+        )
     
     # Initialize shard manager
     shard_manager = ShardManager(
