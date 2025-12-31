@@ -20,9 +20,9 @@ from tqdm import tqdm
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from .indexer import HNSWIndexer
-from .utils import add_date_key, group_by_date, deduplicate_image_pairs
-from .graph_builder import UserGraphBuilder
+from similarity_search.FAISS_HNSW.indexer import HNSWIndexer
+from similarity_search.FAISS_HNSW.utils import add_date_key, group_by_date, deduplicate_image_pairs
+from similarity_search.FAISS_HNSW.graph_builder import UserGraphBuilder
 
 logging.basicConfig(
     level=logging.INFO,

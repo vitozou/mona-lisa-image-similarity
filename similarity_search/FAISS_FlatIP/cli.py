@@ -16,8 +16,8 @@ from tqdm import tqdm
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from .indexer import WindowIndexer
-from .utils import (
+from similarity_search.FAISS_FlatIP.indexer import WindowIndexer
+from similarity_search.FAISS_FlatIP.utils import (
     find_shards_in_time_range,
     load_shard,
     partition_into_windows,

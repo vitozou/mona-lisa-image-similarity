@@ -13,7 +13,7 @@ import pandas as pd
 from tqdm import tqdm
 
 # Add project root to path for imports
-project_root = Path(__file__).parent.parent.parent
+project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from embeddings.image.CLIP.encoder import CLIPImageEncoder

@@ -94,20 +94,27 @@ class WindowIndexer:
         
         # Remove self-matches if requested
         if remove_self:
-            # For each query, remove the self-match (where index == query_idx)
             n_queries = query_embeddings.shape[0]
+            # Create new arrays for result
+            new_distances = np.full((n_queries, k), -np.inf, dtype=distances.dtype)
+            new_indices = np.full((n_queries, k), -1, dtype=indices.dtype)
+            
             for i in range(n_queries):
-                # Find self-match (where index equals query position in window)
-                self_mask = indices[i] == i
-                if np.any(self_mask):
-                    # Remove self-match, keep top k
-                    mask = ~self_mask
-                    distances[i] = np.concatenate([distances[i][mask], [-np.inf] * (k - np.sum(mask))])[:k]
-                    indices[i] = np.concatenate([indices[i][mask], [-1] * (k - np.sum(mask))])[:k]
-                else:
-                    # No self-match found, just take first k
-                    distances[i] = distances[i][:k]
-                    indices[i] = indices[i][:k]
+                # Filter out self-match (indices[i] == i)
+                mask = indices[i] != i
+                
+                # Get filtered results
+                valid_dists = distances[i][mask]
+                valid_idxs = indices[i][mask]
+                
+                # Take top k
+                n_valid = len(valid_dists)
+                take = min(k, n_valid)
+                
+                new_distances[i, :take] = valid_dists[:take]
+                new_indices[i, :take] = valid_idxs[:take]
+                
+            return new_distances, new_indices
         
         return distances, indices
     
