@@ -22,7 +22,7 @@ sys.path.insert(0, str(project_root))
 
 from .indexer import HNSWIndexer
 from .utils import add_date_key, group_by_date, deduplicate_image_pairs
-from .graph_builder import UserGraphBuilder
+from similarity_search.common.graph_builder import UserGraphBuilder
 
 logging.basicConfig(
     level=logging.INFO,
