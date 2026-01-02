@@ -129,14 +129,29 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 - [ ] Optional centrality pruning to reduce false positives
 - [ ] Community detection (Leiden/Louvain) to extract clusters
 
-### Phase 6 — Analysis + Reporting
-- [ ] Summarize cluster properties (size, density, example matched images, timing patterns)
-- [ ] Optional: AI-generated image prevalence in clusters
+---
 
-### Phase 7 — Paper Writing + Release
-- [ ] Write methods + evaluation
-- [ ] Produce figures (graph diagrams, cluster examples, precision/recall tradeoffs)
-- [ ] Prepare reproducibility checklist + limitations
+### Post-Pipeline: Research Paper Preparation
+
+> **Note:** Phases 6-7 are **not part of the core pipeline**. They are optional post-processing steps for producing research paper outputs. The pipeline is complete after Phase 5 (Clustering).
+
+### Phase 6 — Analysis + Reporting *(Post-Pipeline)*
+Jupyter notebooks and scripts for analyzing pipeline outputs:
+- [ ] Cluster statistics: size distribution, density, edge weights
+- [ ] Example visualizations: matched image pairs within clusters
+- [ ] Timing analysis: posting patterns within coordinated groups
+- [ ] Optional: AI-generated image detection prevalence in clusters
+- [ ] Ablation comparisons: FlatIP vs IVF vs HNSW recall/speed tradeoffs
+
+**Typical outputs:** Tables, charts, and example figures for the paper.
+
+### Phase 7 — Paper Writing + Release *(Post-Pipeline)*
+Final paper preparation and reproducibility:
+- [ ] Write methodology section (pipeline architecture, design choices)
+- [ ] Write evaluation section (ablation results, cluster quality metrics)
+- [ ] Produce publication-ready figures (network diagrams, cluster examples)
+- [ ] Create reproducibility checklist and document limitations
+- [ ] Prepare dataset release (if applicable)
 
 ---
 
