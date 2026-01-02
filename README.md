@@ -115,7 +115,7 @@ We also use a **time-based sliding window** (max interval ~2 days) so we only co
 
 ### Phase 3 — Similarity Search (ANN)
 - [ ] **Baseline:** FAISS index for top-k nearest neighbors
-- [ ] **Ablation:** compare FAISS **Flat vs IVF vs HNSW** (and/or HNSWlib)
+- [ ] **Ablation:** compare FAISS **Flat vs IVF vs HNSW**
 - [ ] Enforce **2-day sliding window** to reduce compute + focus on likely coordination
 - [ ] Retrieve top-k neighbors per media item → keep above similarity threshold
 
@@ -317,8 +317,10 @@ mona-lisa-image-similarity/
 │   │   └── DINOv2/          # DINOv2 encoder (ablation)
 │   └── cli.py               # CLI for generating embeddings
 ├── similarity_search/        # Phase 3: Similarity search code
-│   ├── FAISS/               # FAISS implementation
-│   └── HNSW/                # HNSW implementation
+│   ├── FAISS_FlatIP/        # FAISS FlatIP (exact search baseline)
+│   ├── FAISS_IVF/           # FAISS IVF (cluster-based ANN)
+│   ├── FAISS_HNSW/          # FAISS HNSW (graph-based ANN)
+│   └── common/              # Shared utilities (UserGraphBuilder)
 └── README.md                # This file
 ```
 
@@ -351,7 +353,6 @@ This structure keeps code separate from data and makes it easy to:
 ### Similarity Search
 - **FAISS** (baseline)
   - Index variants for ablation: **Flat**, **IVF**, **HNSW**
-- Optional: **HNSWlib** (if we want an external HNSW comparison)
 
 
 ### Graph + Clustering
