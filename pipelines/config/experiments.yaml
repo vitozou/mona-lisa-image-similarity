@@ -1,0 +1,236 @@
+# Research Experiments Configuration
+# Defines ablation pipelines for comparative analysis
+#
+# Usage:
+#   python -m pipelines.runner --config pipelines/config/experiments.yaml --experiment exact_hash
+#   python -m pipelines.runner --config pipelines/config/experiments.yaml --all
+#
+# After running experiments:
+#   python -m pipelines.scripts.compare_results --output-dir output/
+
+# Shared settings
+input_dir: input_data/
+output_base: output/experiments/
+
+# ============================================================================
+# EXPERIMENT DEFINITIONS
+# ============================================================================
+
+experiments:
+  # --------------------------------------------------------------------------
+  # EXACT_HASH: Cryptographic hashing (zero tolerance)
+  # Finds byte-identical images only. Zero false positives.
+  # --------------------------------------------------------------------------
+  exact_hash:
+    name: "Exact Hash (MD5)"
+    description: "Cryptographic hashing - detects only byte-identical copies"
+    pipeline: exact_hash
+    output_dir: output/experiments/exact_hash/
+    settings:
+      algorithm: md5          # Options: md5, sha256
+      time_window: 48         # Hours (0 to disable)
+      min_copies: 2           # Minimum copies to consider duplicate
+      min_match_count: 2      # Minimum shared images for user pair
+
+  exact_hash_sha256:
+    name: "Exact Hash (SHA256)"
+    description: "SHA256 variant - more collision resistant"
+    pipeline: exact_hash
+    output_dir: output/experiments/exact_hash_sha256/
+    settings:
+      algorithm: sha256
+      time_window: 48
+      min_copies: 2
+      min_match_count: 2
+
+  # --------------------------------------------------------------------------
+  # PERCEPTUAL_HASH: Perceptual hashing (tolerates minor edits)
+  # Finds visually similar images using DCT-based hashing.
+  # --------------------------------------------------------------------------
+  perceptual_phash:
+    name: "Perceptual Hash (pHash)"
+    description: "DCT-based perceptual hashing - tolerates minor modifications"
+    pipeline: perceptual_hash
+    output_dir: output/experiments/perceptual_phash/
+    settings:
+      algorithm: phash        # Options: phash, dhash, ahash, whash
+      hash_size: 8            # Hash dimension (8x8 = 64 bits)
+      threshold: 10           # Hamming distance threshold
+      time_window: 48
+      min_match_count: 2
+
+  perceptual_dhash:
+    name: "Perceptual Hash (dHash)"
+    description: "Difference hash - fast gradient-based hashing"
+    pipeline: perceptual_hash
+    output_dir: output/experiments/perceptual_dhash/
+    settings:
+      algorithm: dhash
+      hash_size: 8
+      threshold: 10
+      time_window: 48
+      min_match_count: 2
+
+  perceptual_strict:
+    name: "Perceptual Hash (Strict)"
+    description: "Lower threshold for fewer false positives"
+    pipeline: perceptual_hash
+    output_dir: output/experiments/perceptual_strict/
+    settings:
+      algorithm: phash
+      hash_size: 8
+      threshold: 5            # Stricter threshold
+      time_window: 48
+      min_match_count: 2
+
+  # --------------------------------------------------------------------------
+  # DIRECT_PAIRWISE: Neural embeddings with pairwise comparison
+  # Uses CLIP/DINOv2 embeddings for semantic similarity.
+  # --------------------------------------------------------------------------
+  direct_pairwise_clip:
+    name: "Direct Pairwise (CLIP)"
+    description: "CLIP embeddings with cosine similarity - semantic understanding"
+    pipeline: direct_pairwise
+    output_dir: output/experiments/direct_pairwise_clip/
+    settings:
+      encoder: clip           # Options: clip, dinov2
+      batch_size: 32
+      device: null            # Auto-detect
+      threshold: 0.85         # Cosine similarity threshold
+      top_k: 50               # Neighbors per image
+      min_match_count: 2
+
+  direct_pairwise_dinov2:
+    name: "Direct Pairwise (DINOv2)"
+    description: "DINOv2 embeddings - self-supervised visual features"
+    pipeline: direct_pairwise
+    output_dir: output/experiments/direct_pairwise_dinov2/
+    settings:
+      encoder: dinov2
+      batch_size: 32
+      device: null
+      threshold: 0.85
+      top_k: 50
+      min_match_count: 2
+
+  direct_pairwise_strict:
+    name: "Direct Pairwise (Strict)"
+    description: "Higher threshold for fewer false positives"
+    pipeline: direct_pairwise
+    output_dir: output/experiments/direct_pairwise_strict/
+    settings:
+      encoder: clip
+      batch_size: 32
+      device: null
+      threshold: 0.92         # Stricter threshold
+      top_k: 50
+      min_match_count: 2
+
+  direct_pairwise_relaxed:
+    name: "Direct Pairwise (Relaxed)"
+    description: "Lower threshold for higher recall"
+    pipeline: direct_pairwise
+    output_dir: output/experiments/direct_pairwise_relaxed/
+    settings:
+      encoder: clip
+      batch_size: 32
+      device: null
+      threshold: 0.75         # More permissive
+      top_k: 100              # More neighbors
+      min_match_count: 2
+
+  # --------------------------------------------------------------------------
+  # IMAGE_CENTRIC_CLUSTERING: Cluster-based coordination detection
+  # Groups similar images first, then maps to users.
+  # --------------------------------------------------------------------------
+  clustering_clip:
+    name: "Image-Centric Clustering (CLIP)"
+    description: "CLIP embeddings with HDBSCAN clustering"
+    pipeline: image_centric_clustering
+    output_dir: output/experiments/clustering_clip/
+    settings:
+      encoder: clip
+      batch_size: 32
+      device: null
+      # HDBSCAN settings
+      min_cluster_size: 5
+      min_samples: 3
+      cluster_selection_epsilon: 0.1
+      # Coordination settings
+      min_shared_clusters: 2
+
+  clustering_dinov2:
+    name: "Image-Centric Clustering (DINOv2)"
+    description: "DINOv2 embeddings with HDBSCAN clustering"
+    pipeline: image_centric_clustering
+    output_dir: output/experiments/clustering_dinov2/
+    settings:
+      encoder: dinov2
+      batch_size: 32
+      device: null
+      min_cluster_size: 5
+      min_samples: 3
+      cluster_selection_epsilon: 0.1
+      min_shared_clusters: 2
+
+  clustering_strict:
+    name: "Image-Centric Clustering (Strict)"
+    description: "Larger clusters, higher thresholds"
+    pipeline: image_centric_clustering
+    output_dir: output/experiments/clustering_strict/
+    settings:
+      encoder: clip
+      batch_size: 32
+      device: null
+      min_cluster_size: 10    # Larger clusters
+      min_samples: 5
+      cluster_selection_epsilon: 0.05
+      min_shared_clusters: 3  # More shared clusters required
+
+# ============================================================================
+# ABLATION GROUPS
+# Define groups of experiments for batch execution
+# ============================================================================
+
+groups:
+  # Run all pipelines with default settings
+  all_pipelines:
+    description: "Compare all pipeline approaches"
+    experiments:
+      - exact_hash
+      - perceptual_phash
+      - direct_pairwise_clip
+      - clustering_clip
+
+  # Compare embedding encoders
+  encoder_comparison:
+    description: "Compare CLIP vs DINOv2 encoders"
+    experiments:
+      - direct_pairwise_clip
+      - direct_pairwise_dinov2
+      - clustering_clip
+      - clustering_dinov2
+
+  # Compare threshold sensitivity
+  threshold_sensitivity:
+    description: "Analyze threshold impact on precision/recall"
+    experiments:
+      - direct_pairwise_strict
+      - direct_pairwise_clip
+      - direct_pairwise_relaxed
+
+  # Hash algorithm comparison
+  hash_comparison:
+    description: "Compare different hashing approaches"
+    experiments:
+      - exact_hash
+      - exact_hash_sha256
+      - perceptual_phash
+      - perceptual_dhash
+
+  # Quick validation run
+  quick_test:
+    description: "Fast validation with two pipelines"
+    experiments:
+      - exact_hash
+      - direct_pairwise_clip

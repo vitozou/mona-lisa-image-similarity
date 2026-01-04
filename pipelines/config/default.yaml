@@ -1,0 +1,34 @@
+# Default Configuration for Coordination Detection
+# This is the recommended pipeline for practitioners
+#
+# Usage:
+#   python -m pipelines.runner --input input_data/
+#   python -m pipelines.runner --config pipelines/config/default.yaml
+
+# Input/Output paths
+input_dir: input_data/
+output_dir: output/
+
+# Recommended pipeline: DIRECT_PAIRWISE with CLIP embeddings
+# Balances accuracy and speed for most use cases
+pipeline: direct_pairwise
+
+# Pipeline settings
+settings:
+  # Layer 1: Embeddings
+  encoder: clip           # Options: clip, dinov2
+  batch_size: 32
+  device: null            # Auto-detect (cuda > mps > cpu)
+
+  # Layer 2: Similarity Search
+  threshold: 0.85         # Cosine similarity threshold
+  top_k: 50               # Neighbors per image
+
+  # Layer 3: Pair Extraction
+  min_match_count: 2      # Minimum shared images for user pair
+
+# Output files generated:
+#   output/embeddings/     - Image embeddings
+#   output/similarity/     - Image pairs
+#   output/user_pairs.parquet - Final coordinated user pairs
+#   output/user_pairs.csv     - Human-readable version
