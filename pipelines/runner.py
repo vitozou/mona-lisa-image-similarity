@@ -316,7 +316,12 @@ class PipelineRunner:
             logger.info(f"Final output: {dst}")
 
 
-def run_experiment(config: Dict[str, Any], experiment_name: str) -> int:
+def run_experiment(
+    config: Dict[str, Any],
+    experiment_name: str,
+    no_viz: bool = False,
+    viz_formats: List[str] = None
+) -> int:
     """Run a single experiment from config."""
     experiments = config.get('experiments', {})
 
@@ -357,13 +362,27 @@ def run_experiment(config: Dict[str, Any], experiment_name: str) -> int:
 
     result = pipeline_methods[pipeline](settings)
 
+    # Generate visualizations after successful pipeline run
+    if result == 0:
+        generate_visualizations(
+            output_dir=Path(output_dir),
+            input_dir=Path(input_dir),
+            formats=viz_formats,
+            disabled=no_viz
+        )
+
     elapsed = time.time() - start_time
     logger.info(f"\nExperiment completed in {elapsed:.1f}s with exit code {result}")
 
     return result
 
 
-def run_group(config: Dict[str, Any], group_name: str) -> Dict[str, int]:
+def run_group(
+    config: Dict[str, Any],
+    group_name: str,
+    no_viz: bool = False,
+    viz_formats: List[str] = None
+) -> Dict[str, int]:
     """Run a group of experiments."""
     groups = config.get('groups', {})
 
@@ -383,7 +402,7 @@ def run_group(config: Dict[str, Any], group_name: str) -> Dict[str, int]:
 
     results = {}
     for exp_name in experiments:
-        results[exp_name] = run_experiment(config, exp_name)
+        results[exp_name] = run_experiment(config, exp_name, no_viz, viz_formats)
 
     # Summary
     logger.info(f"\n{'#'*60}")
@@ -396,7 +415,14 @@ def run_group(config: Dict[str, Any], group_name: str) -> Dict[str, int]:
     return results
 
 
-def run_simple(input_dir: str, output_dir: str, pipeline: str, settings: Dict[str, Any]) -> int:
+def run_simple(
+    input_dir: str,
+    output_dir: str,
+    pipeline: str,
+    settings: Dict[str, Any],
+    no_viz: bool = False,
+    viz_formats: List[str] = None
+) -> int:
     """Run a simple pipeline without experiments config."""
     runner = PipelineRunner(input_dir, output_dir)
 
@@ -411,7 +437,63 @@ def run_simple(input_dir: str, output_dir: str, pipeline: str, settings: Dict[st
         logger.error(f"Unknown pipeline: {pipeline}")
         return 1
 
-    return pipeline_methods[pipeline](settings)
+    result = pipeline_methods[pipeline](settings)
+
+    # Generate visualizations after successful pipeline run
+    if result == 0:
+        generate_visualizations(
+            output_dir=Path(output_dir),
+            input_dir=Path(input_dir),
+            formats=viz_formats,
+            disabled=no_viz
+        )
+
+    return result
+
+
+def generate_visualizations(
+    output_dir: Path,
+    input_dir: Optional[Path] = None,
+    formats: List[str] = None,
+    disabled: bool = False
+) -> None:
+    """
+    Generate visualizations for pipeline output.
+
+    Args:
+        output_dir: Pipeline output directory
+        input_dir: Input directory (for image pair visualization)
+        formats: Output formats (default: ['html', 'png'])
+        disabled: If True, skip visualization generation
+    """
+    if disabled:
+        logger.info("Visualization generation disabled (--no-viz)")
+        return
+
+    try:
+        from pipelines.viz import VizGenerator, VizConfig
+
+        config = VizConfig(formats=formats or ['html', 'png'])
+
+        # Use input_dir for image base directory
+        image_base_dir = input_dir if input_dir else None
+
+        generator = VizGenerator(
+            output_dir=output_dir,
+            config=config,
+            image_base_dir=image_base_dir
+        )
+
+        logger.info("Generating visualizations...")
+        outputs = generator.generate_all()
+
+        if outputs:
+            logger.info(f"Visualizations saved to {output_dir / 'viz'}")
+    except ImportError as e:
+        logger.warning(f"Visualization module not available: {e}")
+        logger.warning("Install visualization dependencies: pip install matplotlib plotly pyvis networkx")
+    except Exception as e:
+        logger.warning(f"Visualization generation failed: {e}")
 
 
 def parse_args():
@@ -435,6 +517,9 @@ Examples:
 
     # Run all experiments
     python -m pipelines.runner --config pipelines/config/experiments.yaml --all
+
+    # Disable visualizations
+    python -m pipelines.runner --input input_data/ --no-viz
 
     # List available experiments/groups
     python -m pipelines.runner --config pipelines/config/experiments.yaml --list
@@ -484,6 +569,21 @@ Examples:
         help='List available experiments and groups'
     )
 
+    # Visualization options
+    parser.add_argument(
+        '--no-viz',
+        action='store_true',
+        help='Disable automatic visualization generation'
+    )
+
+    parser.add_argument(
+        '--viz-formats',
+        nargs='+',
+        default=['html', 'png'],
+        choices=['html', 'png', 'pdf'],
+        help='Output formats for visualizations (default: html png)'
+    )
+
     return parser.parse_args()
 
 
@@ -524,7 +624,9 @@ def main():
     if args.all:
         results = {}
         for exp_name in config.get('experiments', {}).keys():
-            results[exp_name] = run_experiment(config, exp_name)
+            results[exp_name] = run_experiment(
+                config, exp_name, args.no_viz, args.viz_formats
+            )
 
         # Summary
         logger.info(f"\n{'='*60}")
@@ -541,13 +643,13 @@ def main():
 
     # Run experiment group
     if args.group:
-        results = run_group(config, args.group)
+        results = run_group(config, args.group, args.no_viz, args.viz_formats)
         failed = sum(1 for r in results.values() if r != 0)
         return 0 if failed == 0 else 1
 
     # Run specific experiment
     if args.experiment:
-        return run_experiment(config, args.experiment)
+        return run_experiment(config, args.experiment, args.no_viz, args.viz_formats)
 
     # Simple run using pipeline from config
     pipeline = config.get('pipeline', 'direct_pairwise')
@@ -556,7 +658,10 @@ def main():
     output_dir = config.get('output_dir', 'output/')
 
     logger.info("Running single pipeline from config")
-    return run_simple(input_dir, output_dir, pipeline, settings)
+    return run_simple(
+        input_dir, output_dir, pipeline, settings,
+        args.no_viz, args.viz_formats
+    )
 
 
 if __name__ == '__main__':
