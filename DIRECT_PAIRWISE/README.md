@@ -16,7 +16,7 @@ This is the simplest possible pipeline. It skips graph construction and communit
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                    LAYER 1: EMBEDDINGS                        │
+│                    LAYER 1: EMBEDDINGS                       │
 │  (Reuse from Co-Image)                                       │
 │  Images → CLIP/DINOv2 → 768-dim vectors                      │
 │  Output: embeddings.npy + metadata.parquet                   │
@@ -24,7 +24,7 @@ This is the simplest possible pipeline. It skips graph construction and communit
                                 │
                                 ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                 LAYER 2: SIMILARITY SEARCH                    │
+│                 LAYER 2: SIMILARITY SEARCH                   │
 │  (Reuse from Co-Image)                                       │
 │  Embeddings → FAISS → Similar image pairs                    │
 │  Output: image_matches.parquet                               │
@@ -32,7 +32,7 @@ This is the simplest possible pipeline. It skips graph construction and communit
                                 │
                                 ▼
 ┌──────────────────────────────────────────────────────────────┐
-│              LAYER 3: DIRECT PAIR EXTRACTION                  │
+│              LAYER 3: DIRECT PAIR EXTRACTION                 │
 │  Image matches → User pairs with evidence                    │
 │  Aggregate: count matches, average similarity                │
 │  Filter: min matches, min similarity                         │

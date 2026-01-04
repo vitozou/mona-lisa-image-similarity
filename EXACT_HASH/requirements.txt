@@ -1,0 +1,9 @@
+# EXACT_HASH Pipeline Dependencies
+# Minimal - uses Python's built-in hashlib for hashing
+
+# Data Processing
+pandas>=2.0.0
+pyarrow>=12.0.0
+
+# Progress
+tqdm>=4.65.0
