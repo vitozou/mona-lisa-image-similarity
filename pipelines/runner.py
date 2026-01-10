@@ -142,8 +142,8 @@ class PipelineRunner:
             sys.executable, '-m', 'PERCEPTUAL_HASH.matching.cli',
             '--hashes-dir', str(hashes_dir),
             '--output-dir', str(self.output_dir / 'matching'),
-            '--threshold', str(threshold),
-            '--time-window', str(time_window),
+            '--max-distance', str(threshold),
+            '--window-hours', str(time_window),
             '--min-match-count', str(min_match_count)
         ]
         if run_command(cmd, "Layer 2: Finding perceptually similar pairs") != 0:
@@ -171,11 +171,12 @@ class PipelineRunner:
             return 1
 
         # Layer 1: Embeddings
-        embeddings_dir = self.output_dir / 'embeddings' / encoder
+        # Note: The CLI automatically appends encoder name to output-dir
+        embeddings_base_dir = self.output_dir / 'embeddings'
         cmd = [
             sys.executable, '-m', 'DIRECT_PAIRWISE.embeddings.cli',
             '--input', str(input_file),
-            '--output-dir', str(embeddings_dir),
+            '--output-dir', str(embeddings_base_dir),
             '--encoder', encoder,
             '--batch-size', str(batch_size)
         ]
@@ -184,6 +185,9 @@ class PipelineRunner:
         if run_command(cmd, "Layer 1: Generating image embeddings") != 0:
             logger.error("Layer 1 failed")
             return 1
+
+        # The CLI saves embeddings to embeddings_base_dir/encoder
+        embeddings_dir = embeddings_base_dir / encoder
 
         # Layer 2: Similarity Search
         similarity_dir = self.output_dir / 'similarity'
@@ -201,7 +205,7 @@ class PipelineRunner:
         # Layer 3: Pair Extraction
         cmd = [
             sys.executable, '-m', 'DIRECT_PAIRWISE.pair_extraction.cli',
-            '--pairs-dir', str(similarity_dir),
+            '--image-pairs', str(similarity_dir / 'image_pairs.parquet'),
             '--output-dir', str(self.output_dir),
             '--min-match-count', str(min_match_count)
         ]
@@ -230,11 +234,12 @@ class PipelineRunner:
             return 1
 
         # Layer 1: Embeddings
-        embeddings_dir = self.output_dir / 'embeddings' / encoder
+        # Note: The CLI automatically appends encoder name to output-dir
+        embeddings_base_dir = self.output_dir / 'embeddings'
         cmd = [
             sys.executable, '-m', 'IMAGE-CENTRIC_CLUSTERING.embeddings.cli',
             '--input', str(input_file),
-            '--output-dir', str(embeddings_dir),
+            '--output-dir', str(embeddings_base_dir),
             '--encoder', encoder,
             '--batch-size', str(batch_size)
         ]
@@ -244,15 +249,18 @@ class PipelineRunner:
             logger.error("Layer 1 failed")
             return 1
 
+        # The CLI saves embeddings to embeddings_base_dir/encoder
+        embeddings_dir = embeddings_base_dir / encoder
+
         # Layer 2: Clustering
         clusters_dir = self.output_dir / 'clusters'
         cmd = [
             sys.executable, '-m', 'IMAGE-CENTRIC_CLUSTERING.clustering.cli',
             '--embeddings-dir', str(embeddings_dir),
             '--output-dir', str(clusters_dir),
+            '--algorithm', 'hdbscan',
             '--min-cluster-size', str(min_cluster_size),
-            '--min-samples', str(min_samples),
-            '--cluster-selection-epsilon', str(cluster_selection_epsilon)
+            '--min-samples', str(min_samples)
         ]
         if run_command(cmd, "Layer 2: Clustering images") != 0:
             logger.error("Layer 2 failed")
@@ -262,7 +270,8 @@ class PipelineRunner:
         user_mapping_dir = self.output_dir / 'user_mapping'
         cmd = [
             sys.executable, '-m', 'IMAGE-CENTRIC_CLUSTERING.user_mapping.cli',
-            '--clusters-dir', str(clusters_dir),
+            '--clusters', str(clusters_dir / 'image_clusters.parquet'),
+            '--metadata', str(embeddings_dir),
             '--output-dir', str(user_mapping_dir)
         ]
         if run_command(cmd, "Layer 3: Mapping clusters to users") != 0:
@@ -272,7 +281,7 @@ class PipelineRunner:
         # Layer 4: Coordination Detection
         cmd = [
             sys.executable, '-m', 'IMAGE-CENTRIC_CLUSTERING.coordination.cli',
-            '--user-mapping-dir', str(user_mapping_dir),
+            '--user-clusters', str(user_mapping_dir / 'user_clusters.json'),
             '--output-dir', str(self.output_dir),
             '--min-shared-clusters', str(min_shared_clusters)
         ]
@@ -319,7 +328,6 @@ class PipelineRunner:
 def run_experiment(
     config: Dict[str, Any],
     experiment_name: str,
-    no_viz: bool = False,
     viz_formats: List[str] = None
 ) -> int:
     """Run a single experiment from config."""
@@ -367,8 +375,7 @@ def run_experiment(
         generate_visualizations(
             output_dir=Path(output_dir),
             input_dir=Path(input_dir),
-            formats=viz_formats,
-            disabled=no_viz
+            formats=viz_formats
         )
 
     elapsed = time.time() - start_time
@@ -380,7 +387,6 @@ def run_experiment(
 def run_group(
     config: Dict[str, Any],
     group_name: str,
-    no_viz: bool = False,
     viz_formats: List[str] = None
 ) -> Dict[str, int]:
     """Run a group of experiments."""
@@ -402,7 +408,7 @@ def run_group(
 
     results = {}
     for exp_name in experiments:
-        results[exp_name] = run_experiment(config, exp_name, no_viz, viz_formats)
+        results[exp_name] = run_experiment(config, exp_name, viz_formats)
 
     # Summary
     logger.info(f"\n{'#'*60}")
@@ -420,7 +426,6 @@ def run_simple(
     output_dir: str,
     pipeline: str,
     settings: Dict[str, Any],
-    no_viz: bool = False,
     viz_formats: List[str] = None
 ) -> int:
     """Run a simple pipeline without experiments config."""
@@ -444,8 +449,7 @@ def run_simple(
         generate_visualizations(
             output_dir=Path(output_dir),
             input_dir=Path(input_dir),
-            formats=viz_formats,
-            disabled=no_viz
+            formats=viz_formats
         )
 
     return result
@@ -454,8 +458,7 @@ def run_simple(
 def generate_visualizations(
     output_dir: Path,
     input_dir: Optional[Path] = None,
-    formats: List[str] = None,
-    disabled: bool = False
+    formats: List[str] = None
 ) -> None:
     """
     Generate visualizations for pipeline output.
@@ -464,12 +467,7 @@ def generate_visualizations(
         output_dir: Pipeline output directory
         input_dir: Input directory (for image pair visualization)
         formats: Output formats (default: ['html', 'png'])
-        disabled: If True, skip visualization generation
     """
-    if disabled:
-        logger.info("Visualization generation disabled (--no-viz)")
-        return
-
     try:
         from pipelines.viz import VizGenerator, VizConfig
 
@@ -517,9 +515,6 @@ Examples:
 
     # Run all experiments
     python -m pipelines.runner --config pipelines/config/experiments.yaml --all
-
-    # Disable visualizations
-    python -m pipelines.runner --input input_data/ --no-viz
 
     # List available experiments/groups
     python -m pipelines.runner --config pipelines/config/experiments.yaml --list
@@ -571,12 +566,6 @@ Examples:
 
     # Visualization options
     parser.add_argument(
-        '--no-viz',
-        action='store_true',
-        help='Disable automatic visualization generation'
-    )
-
-    parser.add_argument(
         '--viz-formats',
         nargs='+',
         default=['html', 'png'],
@@ -625,7 +614,7 @@ def main():
         results = {}
         for exp_name in config.get('experiments', {}).keys():
             results[exp_name] = run_experiment(
-                config, exp_name, args.no_viz, args.viz_formats
+                config, exp_name, args.viz_formats
             )
 
         # Summary
@@ -643,13 +632,13 @@ def main():
 
     # Run experiment group
     if args.group:
-        results = run_group(config, args.group, args.no_viz, args.viz_formats)
+        results = run_group(config, args.group, args.viz_formats)
         failed = sum(1 for r in results.values() if r != 0)
         return 0 if failed == 0 else 1
 
     # Run specific experiment
     if args.experiment:
-        return run_experiment(config, args.experiment, args.no_viz, args.viz_formats)
+        return run_experiment(config, args.experiment, args.viz_formats)
 
     # Simple run using pipeline from config
     pipeline = config.get('pipeline', 'direct_pairwise')
@@ -660,7 +649,7 @@ def main():
     logger.info("Running single pipeline from config")
     return run_simple(
         input_dir, output_dir, pipeline, settings,
-        args.no_viz, args.viz_formats
+        args.viz_formats
     )
 
 

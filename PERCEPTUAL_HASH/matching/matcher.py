@@ -78,7 +78,7 @@ class HammingMatcher:
             'media_ids': day_df['media_id'].tolist(),
             'user_ids': day_df['user_id'].tolist(),
             'timestamps': day_df['timestamp_utc'].tolist(),
-            'hash_ints': day_df['hash_int'].values.astype(np.int64),
+            'hash_ints': day_df['hash_int'].values.astype(np.uint64) if day_df['hash_int'].dtype != object else day_df['hash_int'].apply(int).values,
             'image_paths': day_df['image_path'].tolist() if 'image_path' in day_df.columns else []
         }
 

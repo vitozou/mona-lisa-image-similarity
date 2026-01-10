@@ -127,7 +127,7 @@ class EmbeddingSpaceVisualizer:
             n_components=2,
             perplexity=perplexity,
             random_state=self.random_state,
-            n_iter=1000,
+            max_iter=1000,
             init='pca'
         )
         return reducer.fit_transform(embeddings)

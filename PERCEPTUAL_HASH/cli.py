@@ -12,11 +12,12 @@ import argparse
 import logging
 from pathlib import Path
 from typing import Optional
+import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from hashing import get_hasher, HASHERS
-from hashing.utils import (
+from .hashing import get_hasher, HASHERS
+from .hashing.utils import (
     hash_image_path,
     validate_image,
     read_scraper_data
@@ -133,6 +134,15 @@ def save_shard(
 ) -> None:
     """Save a shard of hash records to parquet."""
     df = pd.DataFrame(records)
+    # Convert hash_int to appropriate type based on hash_bits
+    # 64-bit hashes use uint64, 256-bit hashes use string representation
+    if len(df) > 0:
+        hash_bits = df['hash_bits'].iloc[0]
+        if hash_bits <= 64:
+            df['hash_int'] = df['hash_int'].astype(np.uint64)
+        else:
+            # For larger hashes, store as string to avoid overflow
+            df['hash_int'] = df['hash_int'].astype(str)
     shard_path = output_dir / f'hashes_{shard_id:04d}.parquet'
     df.to_parquet(shard_path, index=False)
     logger.info(f"Saved shard {shard_id} with {len(records)} records to {shard_path}")
@@ -163,8 +173,8 @@ def main():
         logger.error(f"Input file not found: {args.input}")
         return 1
 
-    # Create output directory
-    output_dir = Path(args.output_dir)
+    # Create output directory (include algorithm name for organization)
+    output_dir = Path(args.output_dir) / args.algorithm
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Initialize hasher

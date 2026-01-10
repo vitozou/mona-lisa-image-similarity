@@ -113,6 +113,10 @@ class VizGenerator:
             self.output_dir / 'user_pairs.parquet',
             self.output_dir / 'matching' / 'user_pairs.parquet',
             self.output_dir / 'coordination' / 'user_pairs.parquet',
+            self.output_dir / 'coordinated_pairs.parquet',  # IMAGE-CENTRIC_CLUSTERING output
+            self.output_dir / 'matching' / 'user_edges.parquet',  # PERCEPTUAL_HASH output
+            self.output_dir / 'similarity_search' / 'user_edges.parquet',  # CO-IMAGE output
+            self.output_dir / 'clusters' / 'cluster_edges.parquet',  # CO-IMAGE cluster output
         ]
         for path in paths:
             if path.exists():

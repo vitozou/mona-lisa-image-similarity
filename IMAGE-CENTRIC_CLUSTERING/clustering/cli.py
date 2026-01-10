@@ -8,6 +8,7 @@ Usage:
 """
 
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
@@ -212,12 +213,13 @@ def main():
     # Save clustering parameters for reproducibility
     params = clusterer.get_params()
     params['n_images'] = len(embeddings)
-    params['embedding_dim'] = embeddings.shape[1]
+    params['embedding_dim'] = int(embeddings.shape[1])
     params.update(stats)
 
-    params_df = pd.DataFrame([params])
-    params_path = output_dir / 'clustering_params.parquet'
-    params_df.to_parquet(params_path, index=False)
+    # Save as JSON to handle nested structures (cluster_sizes dict)
+    params_path = output_dir / 'clustering_params.json'
+    with open(params_path, 'w') as f:
+        json.dump(params, f, indent=2)
     logger.info(f"Saved parameters to {params_path}")
 
     logger.info("Layer 2 (Image Clustering) complete!")

@@ -111,7 +111,9 @@ class BaseHasher(ABC):
                 else:
                     raise
 
-        return np.array(hash_ints, dtype=np.int64), hash_hexes, valid_indices
+        # Use object dtype to handle large hash values (>64 bits can exceed int64 max)
+        # The actual dtype will be set correctly when saving to parquet
+        return np.array(hash_ints, dtype=object), hash_hexes, valid_indices
 
     def get_hash_bits(self) -> int:
         """Return the number of bits in the hash."""

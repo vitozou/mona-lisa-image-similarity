@@ -114,7 +114,8 @@ def main():
         return 1
 
     # Create output directory (include encoder name for organization)
-    output_dir = Path(args.output_dir) / args.encoder
+    # Use absolute path to avoid issues with working directory changes
+    output_dir = (Path(args.output_dir) / args.encoder).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Initialize encoder
