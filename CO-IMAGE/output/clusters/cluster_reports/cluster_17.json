@@ -1,0 +1,132 @@
+{
+  "cluster_id": 17,
+  "num_users": 17,
+  "num_edges": 17,
+  "density": 0.125,
+  "avg_edge_weight": 0.8876779359929702,
+  "suspiciousness_score": 1.338844937746542,
+  "users": [
+    "Marc Anthony",
+    "Michael Rutchland",
+    "Jenny",
+    "Liberals Against Kamala",
+    "Evan Guzman \ud83c\uddfa\ud83c\uddf8",
+    "J J",
+    "Jesus is King \u2626",
+    "Fred Fournier",
+    "Shiba army brat",
+    "Jules",
+    "Block All Advertisers Parody",
+    "OG MAGA",
+    "\u30ac\u30ea\u30fc \ud83c\udfb6(86 Billion Neurons)\ud83c\udfb6",
+    "ignatz mouse\ud83c\uddfa\ud83c\uddf8",
+    "{'id': 76641278, 'id_str': '76641278', 'url': \"htt",
+    "ThePsychic",
+    "Melissa aka Owls Molloy"
+  ],
+  "top_users_by_degree": [
+    "Marc Anthony",
+    "Shiba army brat",
+    "\u30ac\u30ea\u30fc \ud83c\udfb6(86 Billion Neurons)\ud83c\udfb6",
+    "Michael Rutchland",
+    "Jenny"
+  ],
+  "edge_statistics": {
+    "total_match_count": 34,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "OG MAGA",
+      "weight": 0.9288145303726196,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "OG MAGA"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "Michael Rutchland",
+      "weight": 0.9105355739593506,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "Michael Rutchland"
+    },
+    {
+      "user_u": "Jenny",
+      "user_v": "Marc Anthony",
+      "weight": 0.9054944515228271,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Jenny",
+      "user_id_2": "Marc Anthony"
+    },
+    {
+      "user_u": "Liberals Against Kamala",
+      "user_v": "Marc Anthony",
+      "weight": 0.8989014029502869,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Liberals Against Kamala",
+      "user_id_2": "Marc Anthony"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "ignatz mouse\ud83c\uddfa\ud83c\uddf8",
+      "weight": 0.8989014029502869,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "ignatz mouse\ud83c\uddfa\ud83c\uddf8"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "\u30ac\u30ea\u30fc \ud83c\udfb6(86 Billion Neurons)\ud83c\udfb6",
+      "weight": 0.8980954885482788,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "\u30ac\u30ea\u30fc \ud83c\udfb6(86 Billion Neurons)\ud83c\udfb6"
+    },
+    {
+      "user_u": "Evan Guzman \ud83c\uddfa\ud83c\uddf8",
+      "user_v": "Marc Anthony",
+      "weight": 0.8980954885482788,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Evan Guzman \ud83c\uddfa\ud83c\uddf8",
+      "user_id_2": "Marc Anthony"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "Shiba army brat",
+      "weight": 0.8957341909408569,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "Shiba army brat"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "{'id': 76641278, 'id_str': '76641278', 'url': \"htt",
+      "weight": 0.8921014070510864,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "{'id': 76641278, 'id_str': '76641278', 'url': \"htt"
+    },
+    {
+      "user_u": "Marc Anthony",
+      "user_v": "ThePsychic",
+      "weight": 0.890859067440033,
+      "match_count": 2,
+      "cluster_id": 17,
+      "user_id_1": "Marc Anthony",
+      "user_id_2": "ThePsychic"
+    }
+  ]
+}

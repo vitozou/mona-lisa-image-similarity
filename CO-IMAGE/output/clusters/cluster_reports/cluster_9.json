@@ -1,0 +1,105 @@
+{
+  "cluster_id": 9,
+  "num_users": 8,
+  "num_edges": 8,
+  "density": 0.2857142857142857,
+  "avg_edge_weight": 0.9091319305201372,
+  "suspiciousness_score": 1.4427943257350955,
+  "users": [
+    "Mrs Brown",
+    "Billy Democracy",
+    "MAGA MAMA",
+    "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+    "NoTaxForTracksP--MAGA \ud83c\udf4a",
+    "Die Hoffnung, der Schlaf und das Lachen",
+    "Al-Madani",
+    "Pat (Not Given)"
+  ],
+  "top_users_by_degree": [
+    "Pat (Not Given)",
+    "NoTaxForTracksP--MAGA \ud83c\udf4a",
+    "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+    "Die Hoffnung, der Schlaf und das Lachen",
+    "Mrs Brown"
+  ],
+  "edge_statistics": {
+    "total_match_count": 18,
+    "avg_match_count": 2.25,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Mrs Brown",
+      "user_v": "Pat (Not Given)",
+      "weight": 0.9898795485496521,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "Mrs Brown",
+      "user_id_2": "Pat (Not Given)"
+    },
+    {
+      "user_u": "Billy Democracy",
+      "user_v": "Pat (Not Given)",
+      "weight": 0.9775773882865906,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "Billy Democracy",
+      "user_id_2": "Pat (Not Given)"
+    },
+    {
+      "user_u": "MAGA MAMA",
+      "user_v": "NoTaxForTracksP--MAGA \ud83c\udf4a",
+      "weight": 0.9222296476364136,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "MAGA MAMA",
+      "user_id_2": "NoTaxForTracksP--MAGA \ud83c\udf4a"
+    },
+    {
+      "user_u": "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+      "user_v": "Die Hoffnung, der Schlaf und das Lachen",
+      "weight": 0.9042274653911591,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+      "user_id_2": "Die Hoffnung, der Schlaf und das Lachen"
+    },
+    {
+      "user_u": "NoTaxForTracksP--MAGA \ud83c\udf4a",
+      "user_v": "Pat (Not Given)",
+      "weight": 0.8868991732597351,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "NoTaxForTracksP--MAGA \ud83c\udf4a",
+      "user_id_2": "Pat (Not Given)"
+    },
+    {
+      "user_u": "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+      "user_v": "Pat (Not Given)",
+      "weight": 0.8791490991910299,
+      "match_count": 3,
+      "cluster_id": 9,
+      "user_id_1": "Dan \ud83c\udf0a\ud83c\udf3b \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\udde6\u262e\ufe0f",
+      "user_id_2": "Pat (Not Given)"
+    },
+    {
+      "user_u": "Die Hoffnung, der Schlaf und das Lachen",
+      "user_v": "Pat (Not Given)",
+      "weight": 0.8567657073338827,
+      "match_count": 3,
+      "cluster_id": 9,
+      "user_id_1": "Die Hoffnung, der Schlaf und das Lachen",
+      "user_id_2": "Pat (Not Given)"
+    },
+    {
+      "user_u": "Al-Madani",
+      "user_v": "NoTaxForTracksP--MAGA \ud83c\udf4a",
+      "weight": 0.8563274145126343,
+      "match_count": 2,
+      "cluster_id": 9,
+      "user_id_1": "Al-Madani",
+      "user_id_2": "NoTaxForTracksP--MAGA \ud83c\udf4a"
+    }
+  ]
+}

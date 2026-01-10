@@ -1,0 +1,76 @@
+{
+  "cluster_id": 30,
+  "num_users": 6,
+  "num_edges": 5,
+  "density": 0.3333333333333333,
+  "avg_edge_weight": 0.8747009038925171,
+  "suspiciousness_score": 1.4276225129791726,
+  "users": [
+    "Daniel",
+    "Actualidad Internacional",
+    "N\u00facleo Noticias",
+    "KTRH News",
+    "We Have It All",
+    "LIST\u00cdN DIARIO"
+  ],
+  "top_users_by_degree": [
+    "Daniel",
+    "Actualidad Internacional",
+    "N\u00facleo Noticias",
+    "KTRH News",
+    "We Have It All"
+  ],
+  "edge_statistics": {
+    "total_match_count": 10,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Daniel",
+      "user_v": "N\u00facleo Noticias",
+      "weight": 0.8854586780071259,
+      "match_count": 2,
+      "cluster_id": 30,
+      "user_id_1": "Daniel",
+      "user_id_2": "N\u00facleo Noticias"
+    },
+    {
+      "user_u": "Daniel",
+      "user_v": "KTRH News",
+      "weight": 0.8803454041481018,
+      "match_count": 2,
+      "cluster_id": 30,
+      "user_id_1": "Daniel",
+      "user_id_2": "KTRH News"
+    },
+    {
+      "user_u": "Daniel",
+      "user_v": "We Have It All",
+      "weight": 0.8756891787052155,
+      "match_count": 2,
+      "cluster_id": 30,
+      "user_id_1": "Daniel",
+      "user_id_2": "We Have It All"
+    },
+    {
+      "user_u": "Actualidad Internacional",
+      "user_v": "Daniel",
+      "weight": 0.8740625977516174,
+      "match_count": 2,
+      "cluster_id": 30,
+      "user_id_1": "Actualidad Internacional",
+      "user_id_2": "Daniel"
+    },
+    {
+      "user_u": "Daniel",
+      "user_v": "LIST\u00cdN DIARIO",
+      "weight": 0.8579486608505249,
+      "match_count": 2,
+      "cluster_id": 30,
+      "user_id_1": "Daniel",
+      "user_id_2": "LIST\u00cdN DIARIO"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "cluster_id": 16,
+  "num_users": 5,
+  "num_edges": 4,
+  "density": 0.4,
+  "avg_edge_weight": 0.8911409129699072,
+  "suspiciousness_score": 1.4933339009241247,
+  "users": [
+    "Corby Zone",
+    "Doug",
+    "mRecouvrer",
+    "Jes_J_Bel",
+    "Pissed off American Diva\ud83d\udc99\ud83d\udc99\ud83d\udc99\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a"
+  ],
+  "top_users_by_degree": [
+    "Corby Zone",
+    "Doug",
+    "mRecouvrer",
+    "Jes_J_Bel",
+    "Pissed off American Diva\ud83d\udc99\ud83d\udc99\ud83d\udc99\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a"
+  ],
+  "edge_statistics": {
+    "total_match_count": 18,
+    "avg_match_count": 4.5,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Corby Zone",
+      "user_v": "Doug",
+      "weight": 0.9294986724853516,
+      "match_count": 4,
+      "cluster_id": 16,
+      "user_id_1": "Corby Zone",
+      "user_id_2": "Doug"
+    },
+    {
+      "user_u": "Corby Zone",
+      "user_v": "mRecouvrer",
+      "weight": 0.895399828751882,
+      "match_count": 6,
+      "cluster_id": 16,
+      "user_id_1": "Corby Zone",
+      "user_id_2": "mRecouvrer"
+    },
+    {
+      "user_u": "Corby Zone",
+      "user_v": "Jes_J_Bel",
+      "weight": 0.8817828297615051,
+      "match_count": 4,
+      "cluster_id": 16,
+      "user_id_1": "Corby Zone",
+      "user_id_2": "Jes_J_Bel"
+    },
+    {
+      "user_u": "Corby Zone",
+      "user_v": "Pissed off American Diva\ud83d\udc99\ud83d\udc99\ud83d\udc99\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a",
+      "weight": 0.8578823208808899,
+      "match_count": 4,
+      "cluster_id": 16,
+      "user_id_1": "Corby Zone",
+      "user_id_2": "Pissed off American Diva\ud83d\udc99\ud83d\udc99\ud83d\udc99\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a"
+    }
+  ]
+}

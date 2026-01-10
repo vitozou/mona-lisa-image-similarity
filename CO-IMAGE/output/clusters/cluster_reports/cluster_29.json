@@ -1,0 +1,76 @@
+{
+  "cluster_id": 29,
+  "num_users": 6,
+  "num_edges": 5,
+  "density": 0.3333333333333333,
+  "avg_edge_weight": 0.8741599738597869,
+  "suspiciousness_score": 1.4270815828980796,
+  "users": [
+    "LD Oxford",
+    "Daniel Baker",
+    "FDJT \ud83d\uddfd\ud83c\udf0a",
+    "Scout",
+    "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+    "\ud835\udd3c\ud835\udd5d\ud835\udd60\ud835\udd5f \ud835\udd4b\ud835\udd63\ud835\udd66\ud835\udd5e\ud835\udd61"
+  ],
+  "top_users_by_degree": [
+    "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+    "FDJT \ud83d\uddfd\ud83c\udf0a",
+    "LD Oxford",
+    "Daniel Baker",
+    "Scout"
+  ],
+  "edge_statistics": {
+    "total_match_count": 10,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "LD Oxford",
+      "user_v": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+      "weight": 0.8868178427219391,
+      "match_count": 2,
+      "cluster_id": 29,
+      "user_id_1": "LD Oxford",
+      "user_id_2": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f"
+    },
+    {
+      "user_u": "Daniel Baker",
+      "user_v": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+      "weight": 0.8795363306999207,
+      "match_count": 2,
+      "cluster_id": 29,
+      "user_id_1": "Daniel Baker",
+      "user_id_2": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f"
+    },
+    {
+      "user_u": "FDJT \ud83d\uddfd\ud83c\udf0a",
+      "user_v": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+      "weight": 0.8781310319900513,
+      "match_count": 2,
+      "cluster_id": 29,
+      "user_id_1": "FDJT \ud83d\uddfd\ud83c\udf0a",
+      "user_id_2": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f"
+    },
+    {
+      "user_u": "Scout",
+      "user_v": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f",
+      "weight": 0.8744268417358398,
+      "match_count": 2,
+      "cluster_id": 29,
+      "user_id_1": "Scout",
+      "user_id_2": "WenMaMa2 \ud83e\udd14\ud83e\uddd0\ud83d\udd75\ufe0f\\u200d\u2640\ufe0f"
+    },
+    {
+      "user_u": "FDJT \ud83d\uddfd\ud83c\udf0a",
+      "user_v": "\ud835\udd3c\ud835\udd5d\ud835\udd60\ud835\udd5f \ud835\udd4b\ud835\udd63\ud835\udd66\ud835\udd5e\ud835\udd61",
+      "weight": 0.8518878221511841,
+      "match_count": 2,
+      "cluster_id": 29,
+      "user_id_1": "FDJT \ud83d\uddfd\ud83c\udf0a",
+      "user_id_2": "\ud835\udd3c\ud835\udd5d\ud835\udd60\ud835\udd5f \ud835\udd4b\ud835\udd63\ud835\udd66\ud835\udd5e\ud835\udd61"
+    }
+  ]
+}

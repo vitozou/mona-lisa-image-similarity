@@ -1,0 +1,76 @@
+{
+  "cluster_id": 28,
+  "num_users": 6,
+  "num_edges": 5,
+  "density": 0.3333333333333333,
+  "avg_edge_weight": 0.8780628383159638,
+  "suspiciousness_score": 1.4309844477031997,
+  "users": [
+    "John Flarety",
+    "Cherylinperil",
+    "Tom",
+    "Republican Women Baltimore County",
+    "troy hess",
+    "Rugman \ud83c\uddfa\ud83c\uddf2"
+  ],
+  "top_users_by_degree": [
+    "John Flarety",
+    "Cherylinperil",
+    "Tom",
+    "Republican Women Baltimore County",
+    "troy hess"
+  ],
+  "edge_statistics": {
+    "total_match_count": 10,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "John Flarety",
+      "user_v": "Tom",
+      "weight": 0.8929932713508606,
+      "match_count": 2,
+      "cluster_id": 28,
+      "user_id_1": "John Flarety",
+      "user_id_2": "Tom"
+    },
+    {
+      "user_u": "John Flarety",
+      "user_v": "Republican Women Baltimore County",
+      "weight": 0.8842326998710632,
+      "match_count": 2,
+      "cluster_id": 28,
+      "user_id_1": "John Flarety",
+      "user_id_2": "Republican Women Baltimore County"
+    },
+    {
+      "user_u": "John Flarety",
+      "user_v": "troy hess",
+      "weight": 0.8832975029945374,
+      "match_count": 2,
+      "cluster_id": 28,
+      "user_id_1": "John Flarety",
+      "user_id_2": "troy hess"
+    },
+    {
+      "user_u": "Cherylinperil",
+      "user_v": "John Flarety",
+      "weight": 0.87457674741745,
+      "match_count": 2,
+      "cluster_id": 28,
+      "user_id_1": "Cherylinperil",
+      "user_id_2": "John Flarety"
+    },
+    {
+      "user_u": "John Flarety",
+      "user_v": "Rugman \ud83c\uddfa\ud83c\uddf2",
+      "weight": 0.8552139699459076,
+      "match_count": 2,
+      "cluster_id": 28,
+      "user_id_1": "John Flarety",
+      "user_id_2": "Rugman \ud83c\uddfa\ud83c\uddf2"
+    }
+  ]
+}

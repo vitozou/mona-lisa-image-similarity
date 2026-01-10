@@ -1,0 +1,44 @@
+{
+  "cluster_id": 34,
+  "num_users": 3,
+  "num_edges": 2,
+  "density": 0.6666666666666666,
+  "avg_edge_weight": 0.8601676821708679,
+  "suspiciousness_score": 1.6832722140845968,
+  "users": [
+    "Jamie Taylor",
+    "MAGA Rowdy",
+    "Suzette Cumberland"
+  ],
+  "top_users_by_degree": [
+    "MAGA Rowdy",
+    "Jamie Taylor",
+    "Suzette Cumberland"
+  ],
+  "edge_statistics": {
+    "total_match_count": 6,
+    "avg_match_count": 3.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Jamie Taylor",
+      "user_v": "MAGA Rowdy",
+      "weight": 0.8622978925704956,
+      "match_count": 3,
+      "cluster_id": 34,
+      "user_id_1": "Jamie Taylor",
+      "user_id_2": "MAGA Rowdy"
+    },
+    {
+      "user_u": "MAGA Rowdy",
+      "user_v": "Suzette Cumberland",
+      "weight": 0.8580374717712402,
+      "match_count": 3,
+      "cluster_id": 34,
+      "user_id_1": "MAGA Rowdy",
+      "user_id_2": "Suzette Cumberland"
+    }
+  ]
+}

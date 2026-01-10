@@ -1,0 +1,82 @@
+{
+  "cluster_id": 2,
+  "num_users": 4,
+  "num_edges": 6,
+  "density": 1.0,
+  "avg_edge_weight": 0.9999999105930328,
+  "suspiciousness_score": 2.1816186479267494,
+  "users": [
+    "About Film \ud83c\udf7f",
+    "Chakra",
+    "Geek news overload\ud83c\uddee\ud83c\uddea",
+    "inSanosTV\u2122"
+  ],
+  "top_users_by_degree": [
+    "About Film \ud83c\udf7f",
+    "Chakra",
+    "Geek news overload\ud83c\uddee\ud83c\uddea",
+    "inSanosTV\u2122"
+  ],
+  "edge_statistics": {
+    "total_match_count": 18,
+    "avg_match_count": 3.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "About Film \ud83c\udf7f",
+      "user_v": "inSanosTV\u2122",
+      "weight": 0.9999999205271403,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "About Film \ud83c\udf7f",
+      "user_id_2": "inSanosTV\u2122"
+    },
+    {
+      "user_u": "Chakra",
+      "user_v": "inSanosTV\u2122",
+      "weight": 0.9999999205271403,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "Chakra",
+      "user_id_2": "inSanosTV\u2122"
+    },
+    {
+      "user_u": "Geek news overload\ud83c\uddee\ud83c\uddea",
+      "user_v": "inSanosTV\u2122",
+      "weight": 0.9999999205271403,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "Geek news overload\ud83c\uddee\ud83c\uddea",
+      "user_id_2": "inSanosTV\u2122"
+    },
+    {
+      "user_u": "About Film \ud83c\udf7f",
+      "user_v": "Chakra",
+      "weight": 0.9999999006589254,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "About Film \ud83c\udf7f",
+      "user_id_2": "Chakra"
+    },
+    {
+      "user_u": "About Film \ud83c\udf7f",
+      "user_v": "Geek news overload\ud83c\uddee\ud83c\uddea",
+      "weight": 0.9999999006589254,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "About Film \ud83c\udf7f",
+      "user_id_2": "Geek news overload\ud83c\uddee\ud83c\uddea"
+    },
+    {
+      "user_u": "Chakra",
+      "user_v": "Geek news overload\ud83c\uddee\ud83c\uddea",
+      "weight": 0.9999999006589254,
+      "match_count": 3,
+      "cluster_id": 2,
+      "user_id_1": "Chakra",
+      "user_id_2": "Geek news overload\ud83c\uddee\ud83c\uddea"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "cluster_id": 19,
+  "num_users": 15,
+  "num_edges": 14,
+  "density": 0.13333333333333333,
+  "avg_edge_weight": 0.8887234777212143,
+  "suspiciousness_score": 1.3349324671967686,
+  "users": [
+    "Ron Iconic",
+    "Jeff Taylor \ud83c\udf0a",
+    "Atlas",
+    "Maek Amuraca Graet Agun - $maga",
+    "JM",
+    "JoanA",
+    "House Doctor",
+    "Charles McAustine.",
+    "\ud83d\udcaf MAGA-nificent \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2",
+    "gailtalk",
+    "{'id': 1629960067008061442, 'id_str': '16299600670",
+    "Ultra MAGA Latina with no X",
+    "pirateer.eth",
+    "Smoke Whale (\ud83d\udc33)",
+    "exposin_lies"
+  ],
+  "top_users_by_degree": [
+    "Ron Iconic",
+    "Charles McAustine.",
+    "Jeff Taylor \ud83c\udf0a",
+    "Atlas",
+    "Maek Amuraca Graet Agun - $maga"
+  ],
+  "edge_statistics": {
+    "total_match_count": 28,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Ron Iconic",
+      "user_v": "\ud83d\udcaf MAGA-nificent \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2",
+      "weight": 0.9208613932132721,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Ron Iconic",
+      "user_id_2": "\ud83d\udcaf MAGA-nificent \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2 \ud83c\uddfa\ud83c\uddf2"
+    },
+    {
+      "user_u": "Jeff Taylor \ud83c\udf0a",
+      "user_v": "Ron Iconic",
+      "weight": 0.9089426696300507,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Jeff Taylor \ud83c\udf0a",
+      "user_id_2": "Ron Iconic"
+    },
+    {
+      "user_u": "Atlas",
+      "user_v": "Ron Iconic",
+      "weight": 0.8996784389019012,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Atlas",
+      "user_id_2": "Ron Iconic"
+    },
+    {
+      "user_u": "Maek Amuraca Graet Agun - $maga",
+      "user_v": "Ron Iconic",
+      "weight": 0.8996784389019012,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Maek Amuraca Graet Agun - $maga",
+      "user_id_2": "Ron Iconic"
+    },
+    {
+      "user_u": "JM",
+      "user_v": "Ron Iconic",
+      "weight": 0.8959246575832367,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "JM",
+      "user_id_2": "Ron Iconic"
+    },
+    {
+      "user_u": "Ron Iconic",
+      "user_v": "gailtalk",
+      "weight": 0.8903960883617401,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Ron Iconic",
+      "user_id_2": "gailtalk"
+    },
+    {
+      "user_u": "Ron Iconic",
+      "user_v": "{'id': 1629960067008061442, 'id_str': '16299600670",
+      "weight": 0.8903960883617401,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Ron Iconic",
+      "user_id_2": "{'id': 1629960067008061442, 'id_str': '16299600670"
+    },
+    {
+      "user_u": "Ron Iconic",
+      "user_v": "Ultra MAGA Latina with no X",
+      "weight": 0.8903960883617401,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Ron Iconic",
+      "user_id_2": "Ultra MAGA Latina with no X"
+    },
+    {
+      "user_u": "JoanA",
+      "user_v": "Ron Iconic",
+      "weight": 0.8846363127231598,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "JoanA",
+      "user_id_2": "Ron Iconic"
+    },
+    {
+      "user_u": "Ron Iconic",
+      "user_v": "pirateer.eth",
+      "weight": 0.8846363127231598,
+      "match_count": 2,
+      "cluster_id": 19,
+      "user_id_1": "Ron Iconic",
+      "user_id_2": "pirateer.eth"
+    }
+  ]
+}

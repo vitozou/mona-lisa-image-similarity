@@ -1,0 +1,154 @@
+{
+  "cluster_id": 12,
+  "num_users": 39,
+  "num_edges": 60,
+  "density": 0.08097165991902834,
+  "avg_edge_weight": 0.8820116045905484,
+  "suspiciousness_score": 1.3792586738074228,
+  "users": [
+    "Jai",
+    "Jan 6",
+    "Desert (MEGA MAGA) Deplorable",
+    "Louis L. Miller",
+    "Dems Are Useless",
+    "MAGA",
+    "theTpane",
+    "SD Conservative",
+    "Just Another Marine",
+    "Lawrence Chance",
+    "Justin Credible",
+    "KristyIndy",
+    "Merry",
+    "fa",
+    "Belvy Benjamin Button",
+    "Camela!!!",
+    "Conservative Masshole Stands With Israel \ud83c\uddfa\ud83c\uddf8\ud83c\uddee\ud83c\uddf1",
+    "Grateful American* MAGA=Peace, Freedom, Prosperity",
+    "Tony, USMC#0352, Trump won, Conservative \u271d\ufe0fTrucker",
+    "TexasHillCountryPatriot",
+    "Rick J.\ud83c\uddfa\ud83c\uddf8",
+    "Nims Spud",
+    "Patti Kimble - Love. Save our Democracy, vote BLUE",
+    "{'id': 814557784956084224, 'id_str': '814557784956",
+    "M.J. Ross",
+    "Ultra Maga Deplorable Chump Redneck Hillbilly",
+    "\ud83c\uddfa\ud83c\uddf2\ud83c\udf34PattyR \ud83c\udf4a\ud83c\udf34\ud83c\uddfa\ud83c\uddf2",
+    "William MAGA Blair",
+    "Sane Lunatic * Lotus for POTUS - Slava Ukraini *",
+    "\u2102\ud835\udd66\ud835\udd5e\ud835\udd52\ud835\udd5d\ud835\udd52 \u210d\ud835\udd52\ud835\udd63\ud835\udd63\ud835\udd5a\ud835\udd64 \ud835\udd4a\ud835\udd66\ud835\udd54\ud835\udd5c\ud835\udd64",
+    "Tyler",
+    "JacobthePapa37",
+    "Triz",
+    "Old MAGA Honey Badger",
+    "Maga Freddy NJ \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\uddf8",
+    "GmaBabel",
+    "MAGA CANMAN",
+    "MAGA Sue",
+    "Lee Smith"
+  ],
+  "top_users_by_degree": [
+    "Desert (MEGA MAGA) Deplorable",
+    "theTpane",
+    "SD Conservative",
+    "Tony, USMC#0352, Trump won, Conservative \u271d\ufe0fTrucker",
+    "MAGA"
+  ],
+  "edge_statistics": {
+    "total_match_count": 144,
+    "avg_match_count": 2.4,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Jai",
+      "user_v": "Patti Kimble - Love. Save our Democracy, vote BLUE",
+      "weight": 0.9693911671638489,
+      "match_count": 2,
+      "cluster_id": 12,
+      "user_id_1": "Jai",
+      "user_id_2": "Patti Kimble - Love. Save our Democracy, vote BLUE"
+    },
+    {
+      "user_u": "Jan 6",
+      "user_v": "Patti Kimble - Love. Save our Democracy, vote BLUE",
+      "weight": 0.9588088393211365,
+      "match_count": 2,
+      "cluster_id": 12,
+      "user_id_1": "Jan 6",
+      "user_id_2": "Patti Kimble - Love. Save our Democracy, vote BLUE"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "Justin Credible",
+      "weight": 0.9444617430369059,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "Justin Credible"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "Lawrence Chance",
+      "weight": 0.9444617430369059,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "Lawrence Chance"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "Rick J.\ud83c\uddfa\ud83c\uddf8",
+      "weight": 0.9333861668904623,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "Rick J.\ud83c\uddfa\ud83c\uddf8"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "fa",
+      "weight": 0.9286867380142212,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "fa"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "MAGA",
+      "weight": 0.9286867380142212,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "MAGA"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "SD Conservative",
+      "weight": 0.9225342869758606,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "SD Conservative"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "TexasHillCountryPatriot",
+      "weight": 0.9225342869758606,
+      "match_count": 3,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "TexasHillCountryPatriot"
+    },
+    {
+      "user_u": "Desert (MEGA MAGA) Deplorable",
+      "user_v": "{'id': 814557784956084224, 'id_str': '814557784956",
+      "weight": 0.90732142329216,
+      "match_count": 4,
+      "cluster_id": 12,
+      "user_id_1": "Desert (MEGA MAGA) Deplorable",
+      "user_id_2": "{'id': 814557784956084224, 'id_str': '814557784956"
+    }
+  ]
+}

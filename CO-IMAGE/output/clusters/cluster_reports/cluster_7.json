@@ -1,0 +1,44 @@
+{
+  "cluster_id": 7,
+  "num_users": 3,
+  "num_edges": 2,
+  "density": 0.6666666666666666,
+  "avg_edge_weight": 0.9929777979850769,
+  "suspiciousness_score": 1.8160823417729564,
+  "users": [
+    "Adam Cohen | Lawyer. Activist. Advocate. #DemCast",
+    "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c",
+    "Lana M Wiggins"
+  ],
+  "top_users_by_degree": [
+    "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c",
+    "Adam Cohen | Lawyer. Activist. Advocate. #DemCast",
+    "Lana M Wiggins"
+  ],
+  "edge_statistics": {
+    "total_match_count": 4,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Adam Cohen | Lawyer. Activist. Advocate. #DemCast",
+      "user_v": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c",
+      "weight": 0.9995403289794922,
+      "match_count": 2,
+      "cluster_id": 7,
+      "user_id_1": "Adam Cohen | Lawyer. Activist. Advocate. #DemCast",
+      "user_id_2": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c"
+    },
+    {
+      "user_u": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c",
+      "user_v": "Lana M Wiggins",
+      "weight": 0.9864152669906616,
+      "match_count": 2,
+      "cluster_id": 7,
+      "user_id_1": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c",
+      "user_id_2": "Lana M Wiggins"
+    }
+  ]
+}

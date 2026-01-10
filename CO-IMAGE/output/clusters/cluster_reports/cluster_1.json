@@ -1,0 +1,106 @@
+{
+  "cluster_id": 1,
+  "num_users": 9,
+  "num_edges": 8,
+  "density": 0.2222222222222222,
+  "avg_edge_weight": 0.9921416342258453,
+  "suspiciousness_score": 1.4742014872502351,
+  "users": [
+    "CREATOR || $UCOIN",
+    "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f",
+    "UKDE",
+    "Dyouth",
+    "ramliwae2022 | $QORPO",
+    "McCoy",
+    "Rayhan | $AMB",
+    "queenfiona.\ud83e\udde1 /$PIG | Atleta",
+    "Crypto Crusader"
+  ],
+  "top_users_by_degree": [
+    "CREATOR || $UCOIN",
+    "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f",
+    "UKDE",
+    "Dyouth",
+    "ramliwae2022 | $QORPO"
+  ],
+  "edge_statistics": {
+    "total_match_count": 16,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f",
+      "weight": 1.0,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "UKDE",
+      "weight": 1.0,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "UKDE"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "Dyouth",
+      "weight": 1.0,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "Dyouth"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "ramliwae2022 | $QORPO",
+      "weight": 1.0,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "ramliwae2022 | $QORPO"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "McCoy",
+      "weight": 1.0,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "McCoy"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "Rayhan | $AMB",
+      "weight": 0.9882318377494812,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "Rayhan | $AMB"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "queenfiona.\ud83e\udde1 /$PIG | Atleta",
+      "weight": 0.9750750064849854,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "queenfiona.\ud83e\udde1 /$PIG | Atleta"
+    },
+    {
+      "user_u": "CREATOR || $UCOIN",
+      "user_v": "Crypto Crusader",
+      "weight": 0.9738262295722961,
+      "match_count": 2,
+      "cluster_id": 1,
+      "user_id_1": "CREATOR || $UCOIN",
+      "user_id_2": "Crypto Crusader"
+    }
+  ]
+}

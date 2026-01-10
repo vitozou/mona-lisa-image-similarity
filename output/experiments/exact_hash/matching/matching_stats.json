@@ -1,0 +1,11 @@
+{
+  "duplicate_image_groups": 285,
+  "total_duplicate_copies": 737,
+  "users_with_duplicates": 313,
+  "avg_copies_per_image": 2.585964912280702,
+  "max_copies_single_image": 10,
+  "min_copies_threshold": 2,
+  "time_window_hours": 48.0,
+  "image_pairs_count": 201,
+  "user_pairs_count": 16
+}

@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "black"}, "id": "Desert (MEGA MAGA) Deplorable", "label": "Desert (MEGA MA", "shape": "dot", "size": 40.0, "title": "User: Desert (MEGA MAGA) Deplorable\u003cbr\u003eConnections: 9"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "CREATOR || $UCOIN", "label": "CREATOR || $UCO", "shape": "dot", "size": 36.666666666666664, "title": "User: CREATOR || $UCOIN\u003cbr\u003eConnections: 8"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Chakra", "label": "Chakra", "shape": "dot", "size": 20.0, "title": "User: Chakra\u003cbr\u003eConnections: 3"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "{\u0027id\u0027: 912735824793493504, \u0027id_str\u0027: \u0027912735824793", "label": "{\u0027id\u0027: 91273582", "shape": "dot", "size": 20.0, "title": "User: {\u0027id\u0027: 912735824793493504, \u0027id_str\u0027: \u0027912735824793\u003cbr\u003eConnections: 3"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "About Film \ud83c\udf7f", "label": "About Film \ud83c\udf7f", "shape": "dot", "size": 20.0, "title": "User: About Film \ud83c\udf7f\u003cbr\u003eConnections: 3"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Geek news overload\ud83c\uddee\ud83c\uddea", "label": "Geek news overl", "shape": "dot", "size": 20.0, "title": "User: Geek news overload\ud83c\uddee\ud83c\uddea\u003cbr\u003eConnections: 3"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "inSanosTV\u2122", "label": "inSanosTV\u2122", "shape": "dot", "size": 20.0, "title": "User: inSanosTV\u2122\u003cbr\u003eConnections: 3"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c", "label": "Animal Lover \ud83c\uddfa\ud83c\uddf8", "shape": "dot", "size": 16.666666666666664, "title": "User: Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c\u003cbr\u003eConnections: 2"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Childless By Choice Cat And Dog Lady.No Regrets", "label": "Childless By Ch", "shape": "dot", "size": 16.666666666666664, "title": "User: Childless By Choice Cat And Dog Lady.No Regrets\u003cbr\u003eConnections: 2"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "M.J. Ross", "label": "M.J. Ross", "shape": "dot", "size": 13.333333333333332, "title": "User: M.J. Ross\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "SD Conservative", "label": "SD Conservative", "shape": "dot", "size": 13.333333333333332, "title": "User: SD Conservative\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Crypto Crusader", "label": "Crypto Crusader", "shape": "dot", "size": 13.333333333333332, "title": "User: Crypto Crusader\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Fly Eagles", "label": "Fly Eagles", "shape": "dot", "size": 13.333333333333332, "title": "User: Fly Eagles\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "ZBreakingNewz", "label": "ZBreakingNewz", "shape": "dot", "size": 13.333333333333332, "title": "User: ZBreakingNewz\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "PUERTORICAN PATRIOT!TRUMP2024!", "label": "PUERTORICAN PAT", "shape": "dot", "size": 13.333333333333332, "title": "User: PUERTORICAN PATRIOT!TRUMP2024!\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Jason the Juggernaut \ud83e\udd18\ud83c\udffc\ud83c\uddfa\ud83c\uddf8\ud83c\uddf8\ud83c\uddea\ud83c\udff4\\u200d\u2620\ufe0f", "label": "Jason the Jugge", "shape": "dot", "size": 13.333333333333332, "title": "User: Jason the Juggernaut \ud83e\udd18\ud83c\udffc\ud83c\uddfa\ud83c\uddf8\ud83c\uddf8\ud83c\uddea\ud83c\udff4\\u200d\u2620\ufe0f\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "UKDE", "label": "UKDE", "shape": "dot", "size": 13.333333333333332, "title": "User: UKDE\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Crypto", "label": "Crypto", "shape": "dot", "size": 13.333333333333332, "title": "User: Crypto\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Lawrence Chance", "label": "Lawrence Chance", "shape": "dot", "size": 13.333333333333332, "title": "User: Lawrence Chance\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "{\u0027id\u0027: 814557784956084224, \u0027id_str\u0027: \u0027814557784956", "label": "{\u0027id\u0027: 81455778", "shape": "dot", "size": 13.333333333333332, "title": "User: {\u0027id\u0027: 814557784956084224, \u0027id_str\u0027: \u0027814557784956\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Rayhan | $AMB", "label": "Rayhan | $AMB", "shape": "dot", "size": 13.333333333333332, "title": "User: Rayhan | $AMB\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Justin Credible", "label": "Justin Credible", "shape": "dot", "size": 13.333333333333332, "title": "User: Justin Credible\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "{\u0027id\u0027: 937052541476630529, \u0027id_str\u0027: \u0027937052541476", "label": "{\u0027id\u0027: 93705254", "shape": "dot", "size": 13.333333333333332, "title": "User: {\u0027id\u0027: 937052541476630529, \u0027id_str\u0027: \u0027937052541476\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "MAGA", "label": "MAGA", "shape": "dot", "size": 13.333333333333332, "title": "User: MAGA\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "ReGinA StAcY \ud83c\uddfa\ud83c\uddf8\ud83e\udd85", "label": "ReGinA StAcY \ud83c\uddfa\ud83c\uddf8", "shape": "dot", "size": 13.333333333333332, "title": "User: ReGinA StAcY \ud83c\uddfa\ud83c\uddf8\ud83e\udd85\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "fa", "label": "fa", "shape": "dot", "size": 13.333333333333332, "title": "User: fa\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Reuters Legal", "label": "Reuters Legal", "shape": "dot", "size": 13.333333333333332, "title": "User: Reuters Legal\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Lana M Wiggins", "label": "Lana M Wiggins", "shape": "dot", "size": 13.333333333333332, "title": "User: Lana M Wiggins\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f", "label": "Pink Boy /@free", "shape": "dot", "size": 13.333333333333332, "title": "User: Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "ramliwae2022 | $QORPO", "label": "ramliwae2022 | ", "shape": "dot", "size": 13.333333333333332, "title": "User: ramliwae2022 | $QORPO\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "TexasHillCountryPatriot", "label": "TexasHillCountr", "shape": "dot", "size": 13.333333333333332, "title": "User: TexasHillCountryPatriot\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "I.R. Cohen \u262e \ud83c\uddfa\ud83c\uddf8 \ud83c\uddee\ud83c\uddf1\ud83c\udf3b#VoteBlue\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a", "label": "I.R. Cohen \u262e \ud83c\uddfa\ud83c\uddf8", "shape": "dot", "size": 13.333333333333332, "title": "User: I.R. Cohen \u262e \ud83c\uddfa\ud83c\uddf8 \ud83c\uddee\ud83c\uddf1\ud83c\udf3b#VoteBlue\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Lucy", "label": "Lucy", "shape": "dot", "size": 13.333333333333332, "title": "User: Lucy\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Binturong", "label": "Binturong", "shape": "dot", "size": 13.333333333333332, "title": "User: Binturong\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "CONVICT TRUMP AGAIN \u0026 LOCK THEM UP!", "label": "CONVICT TRUMP A", "shape": "dot", "size": 13.333333333333332, "title": "User: CONVICT TRUMP AGAIN \u0026 LOCK THEM UP!\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Adam Cohen | Lawyer. Activist. Advocate. #DemCast", "label": "Adam Cohen | La", "shape": "dot", "size": 13.333333333333332, "title": "User: Adam Cohen | Lawyer. Activist. Advocate. #DemCast\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Country Conservative", "label": "Country Conserv", "shape": "dot", "size": 13.333333333333332, "title": "User: Country Conservative\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Boondecker", "label": "Boondecker", "shape": "dot", "size": 13.333333333333332, "title": "User: Boondecker\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Chris Yansky", "label": "Chris Yansky", "shape": "dot", "size": 13.333333333333332, "title": "User: Chris Yansky\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Average.American.Voter", "label": "Average.America", "shape": "dot", "size": 13.333333333333332, "title": "User: Average.American.Voter\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "PiQ", "label": "PiQ", "shape": "dot", "size": 13.333333333333332, "title": "User: PiQ\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "McCoy", "label": "McCoy", "shape": "dot", "size": 13.333333333333332, "title": "User: McCoy\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "The Washington Times", "label": "The Washington ", "shape": "dot", "size": 13.333333333333332, "title": "User: The Washington Times\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Martin", "label": "Martin", "shape": "dot", "size": 13.333333333333332, "title": "User: Martin\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "TheRealLaine", "label": "TheRealLaine", "shape": "dot", "size": 13.333333333333332, "title": "User: TheRealLaine\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Rick J.\ud83c\uddfa\ud83c\uddf8", "label": "Rick J.\ud83c\uddfa\ud83c\uddf8", "shape": "dot", "size": 13.333333333333332, "title": "User: Rick J.\ud83c\uddfa\ud83c\uddf8\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "queenfiona.\ud83e\udde1 /$PIG | Atleta", "label": "queenfiona.\ud83e\udde1 /$", "shape": "dot", "size": 13.333333333333332, "title": "User: queenfiona.\ud83e\udde1 /$PIG | Atleta\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "The Storm Has Arrived", "label": "The Storm Has A", "shape": "dot", "size": 13.333333333333332, "title": "User: The Storm Has Arrived\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Dyouth", "label": "Dyouth", "shape": "dot", "size": 13.333333333333332, "title": "User: Dyouth\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "The US Talker", "label": "The US Talker", "shape": "dot", "size": 13.333333333333332, "title": "User: The US Talker\u003cbr\u003eConnections: 1"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "Vacancy Poster News", "label": "Vacancy Poster ", "shape": "dot", "size": 13.333333333333332, "title": "User: Vacancy Poster News\u003cbr\u003eConnections: 1"}]);
+                  edges = new vis.DataSet([{"from": "Crypto", "title": "Matches: 4", "to": "Martin", "value": 4.0, "width": 3.0}, {"from": "The Storm Has Arrived", "title": "Matches: 2", "to": "TheRealLaine", "value": 2.0, "width": 2.0}, {"from": "About Film \ud83c\udf7f", "title": "Matches: 3", "to": "inSanosTV\u2122", "value": 3.0, "width": 2.5}, {"from": "About Film \ud83c\udf7f", "title": "Matches: 3", "to": "Chakra", "value": 3.0, "width": 2.5}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "Rick J.\ud83c\uddfa\ud83c\uddf8", "value": 2.0, "width": 2.0}, {"from": "About Film \ud83c\udf7f", "title": "Matches: 3", "to": "Geek news overload\ud83c\uddee\ud83c\uddea", "value": 3.0, "width": 2.5}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "queenfiona.\ud83e\udde1 /$PIG | Atleta", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "ramliwae2022 | $QORPO", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "Dyouth", "value": 2.0, "width": 2.0}, {"from": "Lucy", "title": "Matches: 2", "to": "The US Talker", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "McCoy", "value": 2.0, "width": 2.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "TexasHillCountryPatriot", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "Rayhan | $AMB", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "Pink Boy /@free_bnk/ $BCCoin/@athlerse/Vertex \ud83c\udfd4\ufe0f", "value": 2.0, "width": 2.0}, {"from": "Binturong", "title": "Matches: 2", "to": "ZBreakingNewz", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "Crypto Crusader", "value": 2.0, "width": 2.0}, {"from": "CREATOR || $UCOIN", "title": "Matches: 2", "to": "UKDE", "value": 2.0, "width": 2.0}, {"from": "Childless By Choice Cat And Dog Lady.No Regrets", "title": "Matches: 8", "to": "{\u0027id\u0027: 912735824793493504, \u0027id_str\u0027: \u0027912735824793", "value": 8.0, "width": 5.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "SD Conservative", "value": 2.0, "width": 2.0}, {"from": "CONVICT TRUMP AGAIN \u0026 LOCK THEM UP!", "title": "Matches: 2", "to": "{\u0027id\u0027: 912735824793493504, \u0027id_str\u0027: \u0027912735824793", "value": 2.0, "width": 2.0}, {"from": "Adam Cohen | Lawyer. Activist. Advocate. #DemCast", "title": "Matches: 2", "to": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c", "value": 2.0, "width": 2.0}, {"from": "Country Conservative", "title": "Matches: 3", "to": "Fly Eagles", "value": 3.0, "width": 2.5}, {"from": "Boondecker", "title": "Matches: 3", "to": "PUERTORICAN PATRIOT!TRUMP2024!", "value": 3.0, "width": 2.5}, {"from": "Chris Yansky", "title": "Matches: 3", "to": "Jason the Juggernaut \ud83e\udd18\ud83c\udffc\ud83c\uddfa\ud83c\uddf8\ud83c\uddf8\ud83c\uddea\ud83c\udff4\\u200d\u2620\ufe0f", "value": 3.0, "width": 2.5}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "M.J. Ross", "value": 2.0, "width": 2.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "Lawrence Chance", "value": 2.0, "width": 2.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "{\u0027id\u0027: 814557784956084224, \u0027id_str\u0027: \u0027814557784956", "value": 2.0, "width": 2.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "Justin Credible", "value": 2.0, "width": 2.0}, {"from": "Geek news overload\ud83c\uddee\ud83c\uddea", "title": "Matches: 3", "to": "inSanosTV\u2122", "value": 3.0, "width": 2.5}, {"from": "Chakra", "title": "Matches: 3", "to": "Geek news overload\ud83c\uddee\ud83c\uddea", "value": 3.0, "width": 2.5}, {"from": "Chakra", "title": "Matches: 3", "to": "inSanosTV\u2122", "value": 3.0, "width": 2.5}, {"from": "Average.American.Voter", "title": "Matches: 4", "to": "{\u0027id\u0027: 937052541476630529, \u0027id_str\u0027: \u0027937052541476", "value": 4.0, "width": 3.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "MAGA", "value": 2.0, "width": 2.0}, {"from": "Childless By Choice Cat And Dog Lady.No Regrets", "title": "Matches: 8", "to": "ReGinA StAcY \ud83c\uddfa\ud83c\uddf8\ud83e\udd85", "value": 8.0, "width": 5.0}, {"from": "Desert (MEGA MAGA) Deplorable", "title": "Matches: 2", "to": "fa", "value": 2.0, "width": 2.0}, {"from": "I.R. Cohen \u262e \ud83c\uddfa\ud83c\uddf8 \ud83c\uddee\ud83c\uddf1\ud83c\udf3b#VoteBlue\ud83c\udf0a\ud83c\udf0a\ud83c\udf0a", "title": "Matches: 2", "to": "{\u0027id\u0027: 912735824793493504, \u0027id_str\u0027: \u0027912735824793", "value": 2.0, "width": 2.0}, {"from": "PiQ", "title": "Matches: 2", "to": "Reuters Legal", "value": 2.0, "width": 2.0}, {"from": "Animal Lover \ud83c\uddfa\ud83c\uddf8\ud83e\udd85 FinsUp\ud83d\udc2c", "title": "Matches: 2", "to": "Lana M Wiggins", "value": 2.0, "width": 2.0}, {"from": "The Washington Times", "title": "Matches: 3", "to": "Vacancy Poster News", "value": 3.0, "width": 2.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "stabilization": {"enabled": true, "iterations": 100}, "barnesHut": {"gravitationalConstant": -2000, "springLength": 100, "springConstant": 0.04}}, "interaction": {"hover": true, "tooltipDelay": 100}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

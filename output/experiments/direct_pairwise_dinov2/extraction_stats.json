@@ -1,0 +1,9 @@
+{
+  "total_user_pairs_before_filter": 3940,
+  "total_image_matches": 5256,
+  "coordinated_pairs": 657,
+  "min_match_count": 2,
+  "overall_avg_similarity": 0.9089152695358798,
+  "overall_max_similarity": 1.000000238418579,
+  "overall_min_similarity": 0.8500022888183594
+}

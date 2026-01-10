@@ -1,0 +1,14 @@
+{
+  "total_users": 636,
+  "total_coordinated_pairs": 23,
+  "total_groups": 3,
+  "min_shared_clusters_threshold": 2,
+  "avg_shared_clusters": 2.0869565217391304,
+  "max_shared_clusters": 3,
+  "min_shared_clusters_found": 2,
+  "coordinated_users": 16,
+  "coordination_rate": 0.025157232704402517,
+  "largest_group_size": 10,
+  "avg_group_size": 5.333333333333333,
+  "singleton_groups": 0
+}

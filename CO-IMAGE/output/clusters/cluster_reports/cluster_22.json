@@ -1,0 +1,76 @@
+{
+  "cluster_id": 22,
+  "num_users": 6,
+  "num_edges": 5,
+  "density": 0.3333333333333333,
+  "avg_edge_weight": 0.8818358302116394,
+  "suspiciousness_score": 1.434757439936207,
+  "users": [
+    "PittsburghFan8887",
+    "Irene \ud83c\udfbc\ud83c\udf08\u262e\ufe0f\ud83c\udf3b\ud83c\udf0a\ud83d\udc08\\u200d\u2b1b",
+    "MaryElizabeth Rumsey",
+    "(Jen) \ud83d\udfe7 NoPorn,I Love Joe #VoteKamalaHarris\ud83d\udc99\ud83d\uddfd\ud83c\udf0a",
+    "anmar maple",
+    "\ud83c\uddfa\ud83c\uddf8\ud83c\udf0aProgRocker\u262e\ud83c\udfb8\ud83c\udfa8"
+  ],
+  "top_users_by_degree": [
+    "anmar maple",
+    "PittsburghFan8887",
+    "Irene \ud83c\udfbc\ud83c\udf08\u262e\ufe0f\ud83c\udf3b\ud83c\udf0a\ud83d\udc08\\u200d\u2b1b",
+    "MaryElizabeth Rumsey",
+    "(Jen) \ud83d\udfe7 NoPorn,I Love Joe #VoteKamalaHarris\ud83d\udc99\ud83d\uddfd\ud83c\udf0a"
+  ],
+  "edge_statistics": {
+    "total_match_count": 10,
+    "avg_match_count": 2.0,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "PittsburghFan8887",
+      "user_v": "anmar maple",
+      "weight": 0.9098315238952637,
+      "match_count": 2,
+      "cluster_id": 22,
+      "user_id_1": "PittsburghFan8887",
+      "user_id_2": "anmar maple"
+    },
+    {
+      "user_u": "Irene \ud83c\udfbc\ud83c\udf08\u262e\ufe0f\ud83c\udf3b\ud83c\udf0a\ud83d\udc08\\u200d\u2b1b",
+      "user_v": "anmar maple",
+      "weight": 0.880211353302002,
+      "match_count": 2,
+      "cluster_id": 22,
+      "user_id_1": "Irene \ud83c\udfbc\ud83c\udf08\u262e\ufe0f\ud83c\udf3b\ud83c\udf0a\ud83d\udc08\\u200d\u2b1b",
+      "user_id_2": "anmar maple"
+    },
+    {
+      "user_u": "MaryElizabeth Rumsey",
+      "user_v": "anmar maple",
+      "weight": 0.8798452615737915,
+      "match_count": 2,
+      "cluster_id": 22,
+      "user_id_1": "MaryElizabeth Rumsey",
+      "user_id_2": "anmar maple"
+    },
+    {
+      "user_u": "(Jen) \ud83d\udfe7 NoPorn,I Love Joe #VoteKamalaHarris\ud83d\udc99\ud83d\uddfd\ud83c\udf0a",
+      "user_v": "anmar maple",
+      "weight": 0.8756721019744873,
+      "match_count": 2,
+      "cluster_id": 22,
+      "user_id_1": "(Jen) \ud83d\udfe7 NoPorn,I Love Joe #VoteKamalaHarris\ud83d\udc99\ud83d\uddfd\ud83c\udf0a",
+      "user_id_2": "anmar maple"
+    },
+    {
+      "user_u": "anmar maple",
+      "user_v": "\ud83c\uddfa\ud83c\uddf8\ud83c\udf0aProgRocker\u262e\ud83c\udfb8\ud83c\udfa8",
+      "weight": 0.8636189103126526,
+      "match_count": 2,
+      "cluster_id": 22,
+      "user_id_1": "anmar maple",
+      "user_id_2": "\ud83c\uddfa\ud83c\uddf8\ud83c\udf0aProgRocker\u262e\ud83c\udfb8\ud83c\udfa8"
+    }
+  ]
+}

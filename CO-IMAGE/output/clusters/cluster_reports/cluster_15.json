@@ -1,0 +1,145 @@
+{
+  "cluster_id": 15,
+  "num_users": 30,
+  "num_edges": 35,
+  "density": 0.08045977011494253,
+  "avg_edge_weight": 0.877709300347737,
+  "suspiciousness_score": 1.3456809058407,
+  "users": [
+    "Beverly Scathach",
+    "AK",
+    "CJG",
+    "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+    "COLEE.eth \ud83d\udc9f",
+    "RABBIT",
+    "CLC0304",
+    "0xMo.eth",
+    "SCOTT ANDERSON \ud83c\uddfa\ud83c\uddf8\ud83c\uddfa\ud83c\uddf8\ud83c\udf4a\ud83c\udf4a",
+    "Kimberly Reeves",
+    "#SC4Trump \ud83c\uddfa\ud83c\uddf8 #Trump2024",
+    "David",
+    "AMERICA FIRST. Gmo*",
+    "Joyb",
+    "MickeyMaxi",
+    "ScottyD",
+    "Mary \ud83c\uddfa\ud83c\uddf8 \ud83e\udd85 \ud83c\uddfa\ud83c\uddf8 Harris/Walz 2024 \ud83d\udc99\ud83c\udf0a\ud83d\udc99",
+    "M Wilton",
+    "Zey",
+    "Nina Marie",
+    "bigtx",
+    "w0tn0t3 #VaccineFree #AbolishTheUN #AbolishEUSSR",
+    "Pam Elliott",
+    "Rose",
+    "Visible Patriot",
+    "Tina \ud83c\uddfa\ud83c\uddf8\ud83c\uddec\ud83c\uddf7",
+    "Deborah ULTRA MAGA - RTR\ud83d\udc18 President Trump Won!",
+    "Beached Crypto Whale",
+    "Pdx80",
+    "Lore Perez"
+  ],
+  "top_users_by_degree": [
+    "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+    "Beverly Scathach",
+    "Zey",
+    "AK",
+    "RABBIT"
+  ],
+  "edge_statistics": {
+    "total_match_count": 78,
+    "avg_match_count": 2.2285714285714286,
+    "avg_topm_mean": 0.0,
+    "avg_mean_sim": 0.0
+  },
+  "sample_edges": [
+    {
+      "user_u": "Beverly Scathach",
+      "user_v": "Joyb",
+      "weight": 0.9576515555381775,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "Beverly Scathach",
+      "user_id_2": "Joyb"
+    },
+    {
+      "user_u": "AK",
+      "user_v": "MickeyMaxi",
+      "weight": 0.9378693103790283,
+      "match_count": 4,
+      "cluster_id": 15,
+      "user_id_1": "AK",
+      "user_id_2": "MickeyMaxi"
+    },
+    {
+      "user_u": "CJG",
+      "user_v": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "weight": 0.9070974588394165,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "CJG",
+      "user_id_2": "Crypto_Kurd \ud83d\udc37\ud83d\udfea"
+    },
+    {
+      "user_u": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_v": "ScottyD",
+      "weight": 0.901938259601593,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_id_2": "ScottyD"
+    },
+    {
+      "user_u": "COLEE.eth \ud83d\udc9f",
+      "user_v": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "weight": 0.9007666707038879,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "COLEE.eth \ud83d\udc9f",
+      "user_id_2": "Crypto_Kurd \ud83d\udc37\ud83d\udfea"
+    },
+    {
+      "user_u": "AK",
+      "user_v": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "weight": 0.8974868357181549,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "AK",
+      "user_id_2": "Crypto_Kurd \ud83d\udc37\ud83d\udfea"
+    },
+    {
+      "user_u": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_v": "Mary \ud83c\uddfa\ud83c\uddf8 \ud83e\udd85 \ud83c\uddfa\ud83c\uddf8 Harris/Walz 2024 \ud83d\udc99\ud83c\udf0a\ud83d\udc99",
+      "weight": 0.8939130306243896,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_id_2": "Mary \ud83c\uddfa\ud83c\uddf8 \ud83e\udd85 \ud83c\uddfa\ud83c\uddf8 Harris/Walz 2024 \ud83d\udc99\ud83c\udf0a\ud83d\udc99"
+    },
+    {
+      "user_u": "Beverly Scathach",
+      "user_v": "M Wilton",
+      "weight": 0.8920553028583527,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "Beverly Scathach",
+      "user_id_2": "M Wilton"
+    },
+    {
+      "user_u": "RABBIT",
+      "user_v": "Zey",
+      "weight": 0.8894706964492798,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "RABBIT",
+      "user_id_2": "Zey"
+    },
+    {
+      "user_u": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_v": "David",
+      "weight": 0.8877198100090027,
+      "match_count": 2,
+      "cluster_id": 15,
+      "user_id_1": "Crypto_Kurd \ud83d\udc37\ud83d\udfea",
+      "user_id_2": "David"
+    }
+  ]
+}
