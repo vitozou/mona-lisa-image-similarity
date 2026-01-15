@@ -1,0 +1,277 @@
+# M1 Early Fusion Ablation Experiments
+# Canadian Election 2025 Tweets
+
+input_dir: input_data/
+output_base: output/experiments/M1/
+
+# Base configuration (inherits from default.yaml)
+base_config: M1_EARLY_FUSION/config/default.yaml
+
+# ============================================================================
+# EXPERIMENT DEFINITIONS
+# ============================================================================
+
+experiments:
+  # --------------------------------------------------------------------------
+  # TEXT ENCODER COMPARISON
+  # --------------------------------------------------------------------------
+  m1_bertweet:
+    name: "M1 + BERTweet"
+    description: "Early fusion with BERTweet text encoder (baseline)"
+    settings:
+      embeddings:
+        text:
+          encoder: bertweet
+          model_name: vinai/bertweet-base
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 768
+
+  m1_twhin_bert:
+    name: "M1 + TwHIN-BERT"
+    description: "Early fusion with Twitter's TwHIN-BERT"
+    settings:
+      embeddings:
+        text:
+          encoder: twhin-bert
+          model_name: Twitter/twhin-bert-base
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 768
+
+  m1_sentence_bert:
+    name: "M1 + Sentence-BERT"
+    description: "Early fusion with general Sentence-BERT (baseline)"
+    settings:
+      embeddings:
+        text:
+          encoder: sentence-bert
+          model_name: sentence-transformers/all-mpnet-base-v2
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 768
+
+  # --------------------------------------------------------------------------
+  # PCA DIMENSION ABLATION
+  # --------------------------------------------------------------------------
+  m1_pca_none:
+    name: "M1 No PCA"
+    description: "No PCA reduction (1536 dim)"
+    settings:
+      fusion:
+        pca:
+          enabled: false
+
+  m1_pca_512:
+    name: "M1 PCA 512"
+    description: "PCA to 512 dimensions"
+    settings:
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 512
+
+  m1_pca_768:
+    name: "M1 PCA 768"
+    description: "PCA to 768 dimensions (default)"
+    settings:
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 768
+
+  m1_pca_1024:
+    name: "M1 PCA 1024"
+    description: "PCA to 1024 dimensions"
+    settings:
+      fusion:
+        pca:
+          enabled: true
+          output_dim: 1024
+
+  # --------------------------------------------------------------------------
+  # MISSING MODALITY STRATEGIES
+  # --------------------------------------------------------------------------
+  m1_missing_zero:
+    name: "M1 Missing=Zero"
+    description: "Replace missing text with zero vector (default)"
+    settings:
+      fusion:
+        missing_modality:
+          strategy: zero
+
+  m1_missing_skip:
+    name: "M1 Missing=Skip"
+    description: "Skip posts with missing text"
+    settings:
+      fusion:
+        missing_modality:
+          strategy: skip
+
+  # --------------------------------------------------------------------------
+  # OCR ABLATION
+  # --------------------------------------------------------------------------
+  m1_no_ocr:
+    name: "M1 No OCR"
+    description: "Disable OCR extraction from meme images"
+    settings:
+      embeddings:
+        ocr:
+          enabled: false
+
+  m1_with_ocr:
+    name: "M1 With OCR"
+    description: "Enable OCR extraction from meme images"
+    settings:
+      embeddings:
+        ocr:
+          enabled: true
+          engine: tesseract
+
+  m1_ocr_easyocr:
+    name: "M1 EasyOCR"
+    description: "OCR extraction using EasyOCR (higher accuracy)"
+    settings:
+      embeddings:
+        ocr:
+          enabled: true
+          engine: easyocr
+
+  # --------------------------------------------------------------------------
+  # THRESHOLD SENSITIVITY
+  # --------------------------------------------------------------------------
+  m1_threshold_80:
+    name: "M1 Threshold 0.80"
+    description: "Lower similarity threshold (more edges)"
+    settings:
+      similarity_search:
+        threshold: 0.80
+
+  m1_threshold_85:
+    name: "M1 Threshold 0.85"
+    description: "Default similarity threshold"
+    settings:
+      similarity_search:
+        threshold: 0.85
+
+  m1_threshold_90:
+    name: "M1 Threshold 0.90"
+    description: "Higher similarity threshold (fewer edges)"
+    settings:
+      similarity_search:
+        threshold: 0.90
+
+  m1_threshold_95:
+    name: "M1 Threshold 0.95"
+    description: "Very high similarity threshold (very few edges)"
+    settings:
+      similarity_search:
+        threshold: 0.95
+
+  # --------------------------------------------------------------------------
+  # TIME WINDOW SENSITIVITY
+  # --------------------------------------------------------------------------
+  m1_window_6h:
+    name: "M1 Window 6h"
+    description: "6-hour time window"
+    settings:
+      similarity_search:
+        time_window_hours: 6
+
+  m1_window_24h:
+    name: "M1 Window 24h"
+    description: "24-hour time window"
+    settings:
+      similarity_search:
+        time_window_hours: 24
+
+  m1_window_48h:
+    name: "M1 Window 48h"
+    description: "48-hour time window (default)"
+    settings:
+      similarity_search:
+        time_window_hours: 48
+
+  m1_window_7d:
+    name: "M1 Window 7 days"
+    description: "7-day time window"
+    settings:
+      similarity_search:
+        time_window_hours: 168
+
+# ============================================================================
+# EXPERIMENT GROUPS
+# ============================================================================
+
+groups:
+  text_encoder_comparison:
+    description: "Compare text encoders for Canadian election tweets"
+    experiments:
+      - m1_bertweet
+      - m1_twhin_bert
+      - m1_sentence_bert
+
+  pca_ablation:
+    description: "Compare PCA dimension choices"
+    experiments:
+      - m1_pca_none
+      - m1_pca_512
+      - m1_pca_768
+      - m1_pca_1024
+
+  missing_modality_ablation:
+    description: "Compare missing text handling strategies"
+    experiments:
+      - m1_missing_zero
+      - m1_missing_skip
+
+  ocr_ablation:
+    description: "Impact of OCR text extraction"
+    experiments:
+      - m1_no_ocr
+      - m1_with_ocr
+      - m1_ocr_easyocr
+
+  threshold_sensitivity:
+    description: "Similarity threshold sensitivity"
+    experiments:
+      - m1_threshold_80
+      - m1_threshold_85
+      - m1_threshold_90
+      - m1_threshold_95
+
+  time_window_sensitivity:
+    description: "Time window sensitivity"
+    experiments:
+      - m1_window_6h
+      - m1_window_24h
+      - m1_window_48h
+      - m1_window_7d
+
+  full_ablation:
+    description: "Complete M1 ablation study"
+    experiments:
+      - m1_bertweet
+      - m1_twhin_bert
+      - m1_sentence_bert
+      - m1_pca_none
+      - m1_pca_512
+      - m1_pca_768
+      - m1_pca_1024
+      - m1_no_ocr
+      - m1_with_ocr
+      - m1_threshold_80
+      - m1_threshold_85
+      - m1_threshold_90
+      - m1_threshold_95
+
+  recommended:
+    description: "Recommended experiments for Canadian election analysis"
+    experiments:
+      - m1_bertweet        # Best for English tweets
+      - m1_with_ocr        # Capture meme text
+      - m1_pca_768         # Good balance
+      - m1_threshold_85    # Default threshold
