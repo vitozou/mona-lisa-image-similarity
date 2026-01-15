@@ -1,0 +1,113 @@
+# M2 Late Fusion Pipeline - Default Configuration
+#
+# Late fusion keeps image and text modalities separate until score combination.
+# This allows independent thresholds and natural handling of missing modalities.
+
+pipeline: m2_late_fusion
+name: "M2 Late Fusion"
+description: "Multimodal coordination detection using late fusion of similarity scores"
+
+# =============================================================================
+# LAYER 1: IMAGE EMBEDDINGS (Reuses CO-IMAGE)
+# =============================================================================
+embeddings:
+  image:
+    encoder: clip
+    model_name: ViT-L/14
+    pretrained: openai
+    batch_size: 32
+    device: null  # Auto-detect (cuda if available)
+    shard_size: 10000
+
+  # ---------------------------------------------------------------------------
+  # LAYER 2: TEXT EMBEDDINGS (Reuses EARLY_FUSION)
+  # ---------------------------------------------------------------------------
+  text:
+    encoder: bertweet
+    model_name: vinai/bertweet-base
+    batch_size: 64
+    pooling: cls  # cls, mean, or max
+    max_length: 128
+    device: null
+    shard_size: 10000
+
+  # Text preprocessing
+  preprocessing:
+    demojize: true              # Convert emojis to text :fire:
+    normalize_mentions: true    # @username -> @USER
+    remove_urls: true           # URLs -> HTTPURL
+    keep_hashtags: true         # Keep hashtags intact
+    lowercase: false
+    meme_separator: " [MEME] "  # Separator for OCR text
+
+  # OCR for meme text extraction (optional)
+  ocr:
+    enabled: true
+    engine: tesseract           # tesseract or easyocr
+    languages: [en]
+    min_confidence: 0.5
+    preprocess_image: true
+    cache_dir: cache/ocr/
+
+# =============================================================================
+# LAYER 3: SIMILARITY SEARCH (Two separate tracks)
+# =============================================================================
+similarity_search:
+  index_type: FlatIP           # FlatIP, IVF, or HNSW
+  time_window_hours: 48        # Post time window filter
+
+  # Image track settings
+  image_track:
+    threshold: 0.85            # Higher threshold for images
+    top_k: 50
+    per_shard_k: 200
+
+  # Text track settings
+  text_track:
+    threshold: 0.80            # Lower threshold for text (more variation)
+    top_k: 50
+    per_shard_k: 200
+
+# =============================================================================
+# LAYER 4: LATE FUSION (Score combination)
+# =============================================================================
+fusion:
+  # Fusion method: weighted_avg, max, geometric, harmonic
+  method: weighted_avg
+
+  # Weight for image similarity (1-alpha for text)
+  # Only used with weighted_avg
+  alpha: 0.5
+
+  # Minimum fused similarity to keep
+  fused_threshold: 0.75
+
+# =============================================================================
+# LAYER 5: GRAPH CONSTRUCTION (Reuses CO-IMAGE)
+# =============================================================================
+graph:
+  min_match_count: 2           # Minimum post matches between users
+  min_unique_posts: 2          # Minimum unique posts per user in pair
+  weight_method: combined      # count, similarity, or combined
+
+# =============================================================================
+# LAYER 6: CLUSTERING (Reuses CO-IMAGE)
+# =============================================================================
+clustering:
+  algorithm: leiden            # leiden or louvain
+  resolution: 1.0              # Higher = more clusters
+  min_cluster_size: 3
+  pruning_method: kcore        # none, degree, or kcore
+  pruning_param: 2
+
+# =============================================================================
+# OUTPUT & LOGGING
+# =============================================================================
+logging:
+  level: INFO
+  file: logs/m2_late_fusion.log
+
+output:
+  save_intermediate: true      # Save intermediate outputs
+  save_image_edges: true       # Save image-level similarity edges
+  save_text_edges: true        # Save text-level similarity edges

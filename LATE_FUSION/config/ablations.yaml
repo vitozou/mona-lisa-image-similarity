@@ -1,0 +1,243 @@
+# M2 Late Fusion Pipeline - Ablation Experiments
+#
+# Each experiment inherits from default.yaml and overrides specific parameters.
+# Run with: python -m LATE_FUSION.runner --config config/ablations.yaml --experiment <name>
+
+# =============================================================================
+# FUSION METHOD COMPARISON
+# =============================================================================
+
+experiments:
+  # Baseline: Equal weighted average
+  m2_weighted_avg_05:
+    description: "Weighted average with alpha=0.5 (equal weight)"
+    fusion:
+      method: weighted_avg
+      alpha: 0.5
+
+  # Image-weighted fusion
+  m2_weighted_avg_07:
+    description: "Weighted average with alpha=0.7 (image-heavy)"
+    fusion:
+      method: weighted_avg
+      alpha: 0.7
+
+  # Text-weighted fusion
+  m2_weighted_avg_03:
+    description: "Weighted average with alpha=0.3 (text-heavy)"
+    fusion:
+      method: weighted_avg
+      alpha: 0.3
+
+  # Max fusion - catches coordination in EITHER modality
+  m2_max:
+    description: "Max fusion - catches coordination in either modality"
+    fusion:
+      method: max
+      alpha: 0.5  # Not used but kept for consistency
+
+  # Geometric mean - requires coordination in BOTH modalities
+  m2_geometric:
+    description: "Geometric mean - requires both modalities"
+    fusion:
+      method: geometric
+      alpha: 0.5
+
+  # Harmonic mean - penalizes low scores
+  m2_harmonic:
+    description: "Harmonic mean - penalizes low scores in either modality"
+    fusion:
+      method: harmonic
+      alpha: 0.5
+
+# =============================================================================
+# TEXT ENCODER COMPARISON
+# =============================================================================
+
+  # BERTweet (default, English tweets)
+  m2_bertweet:
+    description: "BERTweet encoder (English tweets)"
+    embeddings:
+      text:
+        encoder: bertweet
+        model_name: vinai/bertweet-base
+
+  # TwHIN-BERT (multilingual)
+  m2_twhin_bert:
+    description: "TwHIN-BERT encoder (multilingual)"
+    embeddings:
+      text:
+        encoder: twhin-bert
+        model_name: Twitter/twhin-bert-base
+
+  # Sentence-BERT (general purpose baseline)
+  m2_sentence_bert:
+    description: "Sentence-BERT encoder (general purpose)"
+    embeddings:
+      text:
+        encoder: sentence-bert
+        model_name: sentence-transformers/all-mpnet-base-v2
+
+# =============================================================================
+# IMAGE THRESHOLD SWEEP
+# =============================================================================
+
+  m2_img_thresh_080:
+    description: "Image threshold 0.80 (more permissive)"
+    similarity_search:
+      image_track:
+        threshold: 0.80
+
+  m2_img_thresh_085:
+    description: "Image threshold 0.85 (default)"
+    similarity_search:
+      image_track:
+        threshold: 0.85
+
+  m2_img_thresh_090:
+    description: "Image threshold 0.90 (stricter)"
+    similarity_search:
+      image_track:
+        threshold: 0.90
+
+  m2_img_thresh_095:
+    description: "Image threshold 0.95 (very strict)"
+    similarity_search:
+      image_track:
+        threshold: 0.95
+
+# =============================================================================
+# TEXT THRESHOLD SWEEP
+# =============================================================================
+
+  m2_txt_thresh_070:
+    description: "Text threshold 0.70 (more permissive)"
+    similarity_search:
+      text_track:
+        threshold: 0.70
+
+  m2_txt_thresh_080:
+    description: "Text threshold 0.80 (default)"
+    similarity_search:
+      text_track:
+        threshold: 0.80
+
+  m2_txt_thresh_085:
+    description: "Text threshold 0.85 (stricter)"
+    similarity_search:
+      text_track:
+        threshold: 0.85
+
+  m2_txt_thresh_090:
+    description: "Text threshold 0.90 (very strict)"
+    similarity_search:
+      text_track:
+        threshold: 0.90
+
+# =============================================================================
+# TIME WINDOW ABLATION
+# =============================================================================
+
+  m2_window_6h:
+    description: "6-hour time window"
+    similarity_search:
+      time_window_hours: 6
+
+  m2_window_24h:
+    description: "24-hour time window"
+    similarity_search:
+      time_window_hours: 24
+
+  m2_window_48h:
+    description: "48-hour time window (default)"
+    similarity_search:
+      time_window_hours: 48
+
+  m2_window_7d:
+    description: "7-day time window"
+    similarity_search:
+      time_window_hours: 168
+
+  m2_window_none:
+    description: "No time window"
+    similarity_search:
+      time_window_hours: null
+
+# =============================================================================
+# COMBINED EXPERIMENTS (Best practices)
+# =============================================================================
+
+  # Conservative: High thresholds, harmonic mean
+  m2_conservative:
+    description: "Conservative settings - high precision"
+    fusion:
+      method: harmonic
+    similarity_search:
+      image_track:
+        threshold: 0.90
+      text_track:
+        threshold: 0.85
+
+  # Permissive: Low thresholds, max fusion
+  m2_permissive:
+    description: "Permissive settings - high recall"
+    fusion:
+      method: max
+    similarity_search:
+      image_track:
+        threshold: 0.80
+      text_track:
+        threshold: 0.70
+
+  # Multilingual: TwHIN-BERT with adjusted thresholds
+  m2_multilingual:
+    description: "Multilingual campaign detection"
+    embeddings:
+      text:
+        encoder: twhin-bert
+        model_name: Twitter/twhin-bert-base
+    similarity_search:
+      text_track:
+        threshold: 0.75  # Lower for cross-lingual
+
+# =============================================================================
+# EXPERIMENT GROUPS (for batch runs)
+# =============================================================================
+
+groups:
+  fusion_methods:
+    - m2_weighted_avg_05
+    - m2_weighted_avg_07
+    - m2_weighted_avg_03
+    - m2_max
+    - m2_geometric
+    - m2_harmonic
+
+  alpha_sweep:
+    - m2_weighted_avg_03
+    - m2_weighted_avg_05
+    - m2_weighted_avg_07
+
+  text_encoders:
+    - m2_bertweet
+    - m2_twhin_bert
+    - m2_sentence_bert
+
+  image_thresholds:
+    - m2_img_thresh_080
+    - m2_img_thresh_085
+    - m2_img_thresh_090
+    - m2_img_thresh_095
+
+  text_thresholds:
+    - m2_txt_thresh_070
+    - m2_txt_thresh_080
+    - m2_txt_thresh_085
+    - m2_txt_thresh_090
+
+  time_windows:
+    - m2_window_6h
+    - m2_window_24h
+    - m2_window_48h
+    - m2_window_7d
+    - m2_window_none
