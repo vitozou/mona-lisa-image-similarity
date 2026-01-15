@@ -1,0 +1,251 @@
+# M4 Dual Clustering Pipeline - Ablation Experiments
+#
+# Each experiment inherits from default.yaml and overrides specific parameters.
+# Run with: python -m DUAL_CLUSTERING.runner --config config/ablations.yaml --experiment <name>
+
+# =============================================================================
+# INTERSECTION RULE COMPARISON (Critical M4 ablation)
+# =============================================================================
+
+experiments:
+  # Strict AND - highest precision (default)
+  m4_strict_and:
+    description: "Strict AND: user must be in BOTH image AND text clusters"
+    intersection:
+      rule: strict_and
+
+  # Relaxed OR - higher recall
+  m4_relaxed_or:
+    description: "Relaxed OR: user in EITHER image OR text cluster"
+    intersection:
+      rule: relaxed_or
+
+  # Weighted - balanced approach
+  m4_weighted_balanced:
+    description: "Weighted 50/50: equal weight for image and text"
+    intersection:
+      rule: weighted
+      weight_image: 0.5
+
+  # Weighted - image bias
+  m4_weighted_image_heavy:
+    description: "Weighted 70/30: image-biased"
+    intersection:
+      rule: weighted
+      weight_image: 0.7
+
+  # Weighted - text bias
+  m4_weighted_text_heavy:
+    description: "Weighted 30/70: text-biased"
+    intersection:
+      rule: weighted
+      weight_image: 0.3
+
+# =============================================================================
+# OVERLAP THRESHOLD SWEEP
+# =============================================================================
+
+  m4_overlap_30:
+    description: "30% user overlap threshold (permissive)"
+    intersection:
+      overlap_threshold: 0.3
+
+  m4_overlap_50:
+    description: "50% user overlap threshold (default)"
+    intersection:
+      overlap_threshold: 0.5
+
+  m4_overlap_70:
+    description: "70% user overlap threshold (strict)"
+    intersection:
+      overlap_threshold: 0.7
+
+  m4_overlap_90:
+    description: "90% user overlap threshold (very strict)"
+    intersection:
+      overlap_threshold: 0.9
+
+# =============================================================================
+# OVERLAP METRIC COMPARISON
+# =============================================================================
+
+  m4_metric_jaccard:
+    description: "Jaccard similarity for cluster overlap"
+    intersection:
+      overlap_metric: jaccard
+
+  m4_metric_overlap_coef:
+    description: "Overlap coefficient for cluster matching"
+    intersection:
+      overlap_metric: overlap_coef
+
+  m4_metric_dice:
+    description: "Dice coefficient for cluster matching"
+    intersection:
+      overlap_metric: dice
+
+# =============================================================================
+# PER-MODALITY THRESHOLD TUNING
+# =============================================================================
+
+  # Image threshold variations
+  m4_image_permissive:
+    description: "Lower image similarity threshold (0.80)"
+    image_pipeline:
+      similarity_search:
+        threshold: 0.80
+
+  m4_image_strict:
+    description: "Higher image similarity threshold (0.90)"
+    image_pipeline:
+      similarity_search:
+        threshold: 0.90
+
+  # Text threshold variations
+  m4_text_permissive:
+    description: "Lower text similarity threshold (0.75)"
+    text_pipeline:
+      similarity_search:
+        threshold: 0.75
+
+  m4_text_strict:
+    description: "Higher text similarity threshold (0.85)"
+    text_pipeline:
+      similarity_search:
+        threshold: 0.85
+
+# =============================================================================
+# ENCODER VARIATIONS
+# =============================================================================
+
+  # DINOv2 for images
+  m4_dinov2_images:
+    description: "DINOv2 for image encoding"
+    image_pipeline:
+      embeddings:
+        encoder: dinov2
+        model_name: dinov2_vitl14
+
+  # TwHIN-BERT for text
+  m4_twhin_text:
+    description: "TwHIN-BERT for text encoding"
+    text_pipeline:
+      embeddings:
+        encoder: twhin
+        model_name: Twitter/twhin-bert-base
+
+# =============================================================================
+# CLUSTERING PARAMETER TUNING
+# =============================================================================
+
+  m4_resolution_low:
+    description: "Lower clustering resolution (fewer, larger clusters)"
+    image_pipeline:
+      clustering:
+        resolution: 0.5
+    text_pipeline:
+      clustering:
+        resolution: 0.5
+
+  m4_resolution_high:
+    description: "Higher clustering resolution (more, smaller clusters)"
+    image_pipeline:
+      clustering:
+        resolution: 1.5
+    text_pipeline:
+      clustering:
+        resolution: 1.5
+
+# =============================================================================
+# MINIMUM CLUSTER SIZE ABLATION
+# =============================================================================
+
+  m4_min_cluster_2:
+    description: "Minimum cluster size of 2 (permissive)"
+    intersection:
+      min_cluster_size: 2
+
+  m4_min_cluster_5:
+    description: "Minimum cluster size of 5 (strict)"
+    intersection:
+      min_cluster_size: 5
+
+  m4_min_cluster_10:
+    description: "Minimum cluster size of 10 (very strict)"
+    intersection:
+      min_cluster_size: 10
+
+# =============================================================================
+# COMBINED EXPERIMENTS (Best practices)
+# =============================================================================
+
+  # High precision configuration
+  m4_high_precision:
+    description: "High precision: strict AND + high thresholds + high overlap"
+    intersection:
+      rule: strict_and
+      overlap_threshold: 0.7
+      min_cluster_size: 5
+    image_pipeline:
+      similarity_search:
+        threshold: 0.90
+    text_pipeline:
+      similarity_search:
+        threshold: 0.85
+
+  # High recall configuration
+  m4_high_recall:
+    description: "High recall: relaxed OR + low thresholds + low overlap"
+    intersection:
+      rule: relaxed_or
+      overlap_threshold: 0.3
+      min_cluster_size: 2
+    image_pipeline:
+      similarity_search:
+        threshold: 0.80
+    text_pipeline:
+      similarity_search:
+        threshold: 0.75
+
+  # Balanced configuration
+  m4_balanced:
+    description: "Balanced: weighted + moderate settings"
+    intersection:
+      rule: weighted
+      weight_image: 0.5
+      overlap_threshold: 0.5
+      min_cluster_size: 3
+
+# =============================================================================
+# EXPERIMENT GROUPS (for batch runs)
+# =============================================================================
+
+groups:
+  intersection_rules:
+    - m4_strict_and
+    - m4_relaxed_or
+    - m4_weighted_balanced
+    - m4_weighted_image_heavy
+    - m4_weighted_text_heavy
+
+  overlap_thresholds:
+    - m4_overlap_30
+    - m4_overlap_50
+    - m4_overlap_70
+    - m4_overlap_90
+
+  overlap_metrics:
+    - m4_metric_jaccard
+    - m4_metric_overlap_coef
+    - m4_metric_dice
+
+  modality_thresholds:
+    - m4_image_permissive
+    - m4_image_strict
+    - m4_text_permissive
+    - m4_text_strict
+
+  precision_recall:
+    - m4_high_precision
+    - m4_high_recall
+    - m4_balanced

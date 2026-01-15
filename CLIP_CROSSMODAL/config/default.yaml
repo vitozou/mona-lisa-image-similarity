@@ -1,0 +1,74 @@
+# M3 CLIP Cross-Modal Pipeline - Default Configuration
+#
+# Uses CLIP's unified embedding space for both images AND text.
+# Enables cross-modal similarity: User A's image can match User B's text.
+
+pipeline: m3_clip_crossmodal
+name: "M3 CLIP Cross-Modal"
+description: "Multimodal coordination detection using CLIP's unified embedding space"
+
+# =============================================================================
+# LAYER 1: UNIFIED CLIP EMBEDDINGS
+# =============================================================================
+embeddings:
+  encoder: clip_unified
+  model_name: ViT-L/14
+  pretrained: openai
+  batch_size: 32
+  device: null  # Auto-detect (cuda if available)
+  embedding_dim: 768
+
+  # Shard settings for storage
+  shard_size: 10000
+
+# =============================================================================
+# LAYER 2: UNIFIED SIMILARITY SEARCH
+# =============================================================================
+similarity_search:
+  # Match types to include
+  # Options: image, text, cross, all
+  match_types: all
+
+  # CRITICAL: Cross-modal thresholds are LOWER than within-modal
+  # because image-text similarity scores are naturally lower in CLIP
+  cross_modal_threshold: 0.25    # For image↔text matches
+  within_modal_threshold: 0.80   # For image↔image and text↔text
+
+  # Search parameters
+  top_k: 50
+  time_window_hours: 48
+
+# =============================================================================
+# LAYER 3: GRAPH CONSTRUCTION (Reuses CO-IMAGE)
+# =============================================================================
+graph:
+  # Edge weighting by match type
+  # Options: equal, cross_boost, separate
+  edge_weighting: equal
+
+  # Boost factor for cross-modal matches (only if edge_weighting=cross_boost)
+  cross_modal_weight_boost: 1.5
+
+  # Minimum matches to form an edge
+  min_match_count: 2
+  weight_method: combined
+
+# =============================================================================
+# LAYER 4: CLUSTERING (Reuses CO-IMAGE)
+# =============================================================================
+clustering:
+  algorithm: leiden
+  resolution: 1.0
+  min_cluster_size: 3
+
+# =============================================================================
+# OUTPUT & LOGGING
+# =============================================================================
+logging:
+  level: INFO
+  file: logs/m3_clip_crossmodal.log
+
+output:
+  save_intermediate: true
+  save_unified_index: true
+  save_match_type_breakdown: true  # Save stats by match type

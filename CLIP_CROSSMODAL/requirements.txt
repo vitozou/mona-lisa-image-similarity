@@ -1,0 +1,31 @@
+# M3 CLIP Cross-Modal Pipeline Requirements
+# Install with: pip install -r requirements.txt
+
+# Core ML/Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# CLIP - Unified encoder for images AND text
+open-clip-torch>=2.20.0
+
+# Similarity Search
+faiss-cpu>=1.7.0
+# For GPU: pip install faiss-gpu instead
+
+# Data Processing
+numpy>=1.21.0
+pandas>=1.3.0
+pyarrow>=8.0.0  # For parquet support
+
+# Image Processing
+Pillow>=9.0.0
+
+# Configuration
+PyYAML>=6.0
+
+# Progress bars
+tqdm>=4.60.0
+
+# Optional: GPU support
+# pip install faiss-gpu
+# Ensure CUDA-compatible torch is installed

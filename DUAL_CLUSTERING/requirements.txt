@@ -1,0 +1,44 @@
+# M4 Dual Clustering Pipeline Requirements
+# Install with: pip install -r requirements.txt
+#
+# Note: This pipeline reuses components from EARLY_FUSION,
+# so most dependencies are inherited from there.
+
+# Core ML/Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Image Encoding (CLIP)
+open-clip-torch>=2.20.0
+
+# Text Encoding (BERTweet/TwHIN-BERT)
+transformers>=4.30.0
+
+# Similarity Search
+faiss-cpu>=1.7.0
+# For GPU: pip install faiss-gpu instead
+
+# Clustering
+leidenalg>=0.9.0
+igraph>=0.10.0
+
+# Data Processing
+numpy>=1.21.0
+pandas>=1.3.0
+pyarrow>=8.0.0  # For parquet support
+
+# Image Processing
+Pillow>=9.0.0
+
+# Configuration
+PyYAML>=6.0
+
+# Progress bars
+tqdm>=4.60.0
+
+# Optional: Optimal cluster matching (Hungarian algorithm)
+scipy>=1.9.0
+
+# Optional: GPU support
+# pip install faiss-gpu
+# Ensure CUDA-compatible torch is installed

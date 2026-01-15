@@ -1,0 +1,234 @@
+# M3 CLIP Cross-Modal Pipeline - Ablation Experiments
+#
+# Each experiment inherits from default.yaml and overrides specific parameters.
+# Run with: python -m CLIP_CROSSMODAL.runner --config config/ablations.yaml --experiment <name>
+
+# =============================================================================
+# MATCH TYPE COMPARISON (Critical for understanding M3's unique capability)
+# =============================================================================
+
+experiments:
+  # All match types (default)
+  m3_all_types:
+    description: "All match types: img-img, text-text, and cross-modal"
+    similarity_search:
+      match_types: all
+
+  # Image-image only (baseline comparison)
+  m3_image_only:
+    description: "Image-image matches only (same as Co-Image baseline)"
+    similarity_search:
+      match_types: [image]
+
+  # Text-text only
+  m3_text_only:
+    description: "Text-text matches only"
+    similarity_search:
+      match_types: [text]
+
+  # Cross-modal only (M3's unique capability!)
+  m3_cross_only:
+    description: "Cross-modal matches only (image↔text) - M3's unique feature"
+    similarity_search:
+      match_types: [cross]
+
+  # Image + Cross (no text-text)
+  m3_image_and_cross:
+    description: "Image-image and cross-modal matches"
+    similarity_search:
+      match_types: [image, cross]
+
+  # Text + Cross (no image-image)
+  m3_text_and_cross:
+    description: "Text-text and cross-modal matches"
+    similarity_search:
+      match_types: [text, cross]
+
+# =============================================================================
+# CROSS-MODAL THRESHOLD SWEEP
+# =============================================================================
+
+  m3_cross_thresh_020:
+    description: "Cross-modal threshold 0.20 (most permissive)"
+    similarity_search:
+      cross_modal_threshold: 0.20
+
+  m3_cross_thresh_025:
+    description: "Cross-modal threshold 0.25 (default)"
+    similarity_search:
+      cross_modal_threshold: 0.25
+
+  m3_cross_thresh_030:
+    description: "Cross-modal threshold 0.30 (moderate)"
+    similarity_search:
+      cross_modal_threshold: 0.30
+
+  m3_cross_thresh_035:
+    description: "Cross-modal threshold 0.35 (strict)"
+    similarity_search:
+      cross_modal_threshold: 0.35
+
+# =============================================================================
+# WITHIN-MODAL THRESHOLD SWEEP
+# =============================================================================
+
+  m3_within_thresh_075:
+    description: "Within-modal threshold 0.75 (permissive)"
+    similarity_search:
+      within_modal_threshold: 0.75
+
+  m3_within_thresh_080:
+    description: "Within-modal threshold 0.80 (default)"
+    similarity_search:
+      within_modal_threshold: 0.80
+
+  m3_within_thresh_085:
+    description: "Within-modal threshold 0.85 (strict)"
+    similarity_search:
+      within_modal_threshold: 0.85
+
+  m3_within_thresh_090:
+    description: "Within-modal threshold 0.90 (very strict)"
+    similarity_search:
+      within_modal_threshold: 0.90
+
+# =============================================================================
+# EDGE WEIGHTING STRATEGIES
+# =============================================================================
+
+  m3_edge_equal:
+    description: "Equal weight for all match types"
+    graph:
+      edge_weighting: equal
+
+  m3_edge_cross_boost:
+    description: "Boost weight for cross-modal matches (1.5x)"
+    graph:
+      edge_weighting: cross_boost
+      cross_modal_weight_boost: 1.5
+
+  m3_edge_cross_boost_2x:
+    description: "Boost weight for cross-modal matches (2.0x)"
+    graph:
+      edge_weighting: cross_boost
+      cross_modal_weight_boost: 2.0
+
+# =============================================================================
+# CLIP MODEL VARIANTS
+# =============================================================================
+
+  m3_clip_vit_l14:
+    description: "CLIP ViT-L/14 (default, strongest)"
+    embeddings:
+      model_name: ViT-L/14
+      pretrained: openai
+      embedding_dim: 768
+
+  m3_clip_vit_b32:
+    description: "CLIP ViT-B/32 (faster, smaller)"
+    embeddings:
+      model_name: ViT-B/32
+      pretrained: openai
+      embedding_dim: 512
+
+  m3_clip_laion:
+    description: "OpenCLIP ViT-L/14 trained on LAION-2B"
+    embeddings:
+      model_name: ViT-L/14
+      pretrained: laion2b_s32b_b82k
+      embedding_dim: 768
+
+# =============================================================================
+# TIME WINDOW ABLATION
+# =============================================================================
+
+  m3_window_6h:
+    description: "6-hour time window"
+    similarity_search:
+      time_window_hours: 6
+
+  m3_window_24h:
+    description: "24-hour time window"
+    similarity_search:
+      time_window_hours: 24
+
+  m3_window_48h:
+    description: "48-hour time window (default)"
+    similarity_search:
+      time_window_hours: 48
+
+  m3_window_7d:
+    description: "7-day time window"
+    similarity_search:
+      time_window_hours: 168
+
+  m3_window_none:
+    description: "No time window"
+    similarity_search:
+      time_window_hours: null
+
+# =============================================================================
+# COMBINED EXPERIMENTS (Best practices)
+# =============================================================================
+
+  # Focus on cross-modal with strict thresholds
+  m3_cross_focused:
+    description: "Cross-modal focused: only cross matches, strict threshold"
+    similarity_search:
+      match_types: [cross]
+      cross_modal_threshold: 0.30
+    graph:
+      edge_weighting: equal
+
+  # Comprehensive: all types with boosted cross-modal
+  m3_comprehensive:
+    description: "All match types with cross-modal boost"
+    similarity_search:
+      match_types: all
+      cross_modal_threshold: 0.25
+      within_modal_threshold: 0.80
+    graph:
+      edge_weighting: cross_boost
+      cross_modal_weight_boost: 1.5
+
+# =============================================================================
+# EXPERIMENT GROUPS (for batch runs)
+# =============================================================================
+
+groups:
+  match_types:
+    - m3_all_types
+    - m3_image_only
+    - m3_text_only
+    - m3_cross_only
+    - m3_image_and_cross
+    - m3_text_and_cross
+
+  cross_thresholds:
+    - m3_cross_thresh_020
+    - m3_cross_thresh_025
+    - m3_cross_thresh_030
+    - m3_cross_thresh_035
+
+  within_thresholds:
+    - m3_within_thresh_075
+    - m3_within_thresh_080
+    - m3_within_thresh_085
+    - m3_within_thresh_090
+
+  edge_weighting:
+    - m3_edge_equal
+    - m3_edge_cross_boost
+    - m3_edge_cross_boost_2x
+
+  clip_models:
+    - m3_clip_vit_l14
+    - m3_clip_vit_b32
+    - m3_clip_laion
+
+  time_windows:
+    - m3_window_6h
+    - m3_window_24h
+    - m3_window_48h
+    - m3_window_7d
+    - m3_window_none

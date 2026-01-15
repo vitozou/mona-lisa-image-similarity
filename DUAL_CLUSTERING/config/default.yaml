@@ -1,0 +1,98 @@
+# M4 Dual Clustering Pipeline - Default Configuration
+#
+# Runs two complete parallel pipelines (image + text) and intersects
+# their clustering results. Highest precision approach.
+
+pipeline: m4_dual_clustering
+name: "M4 Dual Clustering"
+description: "Parallel image + text pipelines with cluster-level intersection"
+
+# =============================================================================
+# IMAGE PIPELINE CONFIGURATION (Reuses CO-IMAGE)
+# =============================================================================
+image_pipeline:
+  # Embedding generation
+  embeddings:
+    encoder: clip
+    model_name: ViT-L/14
+    pretrained: openai
+    batch_size: 32
+    device: null  # Auto-detect (cuda if available)
+
+  # Similarity search
+  similarity_search:
+    index_type: FlatIP
+    threshold: 0.85
+    top_k: 50
+    time_window_hours: 48
+
+  # Graph construction
+  graph:
+    min_matches: 2
+    weight_method: combined
+
+  # Clustering
+  clustering:
+    algorithm: leiden
+    resolution: 1.0
+    min_cluster_size: 3
+
+# =============================================================================
+# TEXT PIPELINE CONFIGURATION (Reuses EARLY_FUSION text components)
+# =============================================================================
+text_pipeline:
+  # Embedding generation
+  embeddings:
+    encoder: bertweet
+    model_name: vinai/bertweet-base
+    batch_size: 64
+    device: null  # Auto-detect
+
+  # Similarity search
+  similarity_search:
+    index_type: FlatIP
+    threshold: 0.80
+    top_k: 50
+    time_window_hours: 48
+
+  # Graph construction
+  graph:
+    min_matches: 2
+    weight_method: combined
+
+  # Clustering
+  clustering:
+    algorithm: leiden
+    resolution: 1.0
+    min_cluster_size: 3
+
+# =============================================================================
+# INTERSECTION CONFIGURATION (M4 Specific)
+# =============================================================================
+intersection:
+  # Intersection rule
+  # Options: strict_and, relaxed_or, weighted
+  rule: strict_and
+
+  # Cluster matching settings
+  overlap_threshold: 0.5       # Minimum user overlap to consider clusters matching
+  overlap_metric: jaccard      # jaccard, overlap_coef, dice
+
+  # Weighted rule settings (only used if rule=weighted)
+  weight_image: 0.5            # Weight for image cluster score
+  # weight_text = 1 - weight_image
+
+  # Filter settings
+  min_cluster_size: 3          # Minimum users in final cluster
+
+# =============================================================================
+# OUTPUT & LOGGING
+# =============================================================================
+logging:
+  level: INFO
+  file: logs/m4_dual_clustering.log
+
+output:
+  save_intermediate: true       # Save per-pipeline outputs
+  save_matched_clusters: true   # Save cluster matching results
+  save_evidence: true           # Save which modality flagged each user
