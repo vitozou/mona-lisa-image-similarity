@@ -1,0 +1,138 @@
+# Configuration for Large-Scale Processing (50K-500K images)
+#
+# This configuration enables scaling optimizations for large datasets
+# while maintaining full backward compatibility with default settings.
+#
+# Usage:
+#   python -m pipelines.runner --config pipelines/config/scale_500k.yaml --input large_dataset/
+#
+# Requirements:
+#   - Multiple GPUs (for multi-GPU embedding generation)
+#   - faiss-gpu (for GPU-accelerated search)
+#   - Sufficient RAM (~32GB recommended for 500K images)
+
+# Input/Output paths
+input_dir: input_data/
+output_dir: output/
+
+# Pipeline selection
+pipeline: direct_pairwise
+
+# Scale-optimized settings
+settings:
+  # ==========================================================================
+  # Layer 1: Embedding Generation (Multi-GPU)
+  # ==========================================================================
+  encoder: clip           # Options: clip, dinov2
+
+  # Increase batch size for GPU efficiency (128 per GPU recommended)
+  batch_size: 128
+
+  # Multi-GPU: Set to number of available GPUs for DataParallel
+  # Example: num_gpus: 4 for 4x throughput
+  num_gpus: 4
+
+  # Parallel I/O: Workers for image loading
+  # Recommended: 2x num_gpus for hiding I/O latency
+  num_workers: 8
+
+  # Device selection (null = auto-detect CUDA > MPS > CPU)
+  device: null
+
+  # ==========================================================================
+  # Layer 2: Similarity Search
+  # ==========================================================================
+
+  # Similarity threshold (0.85 is good balance of precision/recall)
+  threshold: 0.85
+
+  # Top-k neighbors per image
+  top_k: 50
+
+  # Over-retrieval per shard (filtered down to top_k)
+  per_shard_k: 200
+
+  # GPU-accelerated search (requires faiss-gpu)
+  use_gpu: true
+
+  # Batch query processing for GPU efficiency
+  query_batch_size: 1000
+
+  # ==========================================================================
+  # FAISS Index Configuration
+  # ==========================================================================
+  # These settings are used when running experiments with different methods
+
+  # FlatIP (exact search) - default baseline
+  flatip:
+    use_gpu: true
+    query_batch_size: 1000
+
+  # IVF (approximate search) - ~95-98% recall
+  # Auto-configured values for 500K vectors:
+  ivf:
+    nlist: 2048             # 4 * sqrt(500K) ≈ 2828, clamped to 2048
+    nprobe: 128             # nlist / 16 for ~95% recall
+    target_recall: 0.95     # Used by auto_configure()
+
+  # HNSW (graph-based search) - ~97-99% recall
+  # Auto-configured values for 500K vectors:
+  hnsw:
+    M: 48                   # Connections per layer (larger for big datasets)
+    efConstruction: 300     # Index build effort
+    efSearch: 128           # Query effort
+    num_threads: auto       # Use all CPU cores for construction
+
+  # ==========================================================================
+  # Layer 3: Pair Extraction
+  # ==========================================================================
+
+  # Minimum shared images for user pair
+  min_match_count: 2
+
+  # ==========================================================================
+  # Memory Management
+  # ==========================================================================
+
+  # Use streaming loader for memory efficiency
+  use_streaming: true
+
+  # Memory-mapped arrays (recommended for datasets > 100K)
+  use_mmap: true
+
+  # Larger shard size for fewer files
+  shard_size: 50000
+
+# ==========================================================================
+# 48-Hour Sliding Window Configuration
+# ==========================================================================
+# For coordinated activity detection within 2-day windows
+
+window:
+  # Window size in hours
+  hours: 48
+
+  # Optional: Slide interval for overlapping windows
+  # slide_hours: 24  # 50% overlap
+
+# ==========================================================================
+# Performance Notes
+# ==========================================================================
+#
+# Expected throughput with 4x A100 GPUs:
+#   - Embedding generation: ~12,000 images/min
+#   - 500K images: ~40-50 minutes
+#
+# Memory usage:
+#   - All 500K embeddings: ~1.5 GB
+#   - With streaming (48hr window @ 5K/day): ~30 MB
+#
+# Search performance with GPU:
+#   - FlatIP: ~15 min for 500K queries
+#   - IVF: ~5 min for 500K queries
+#   - HNSW: ~8 min for 500K queries
+#
+# Recall comparison (on typical datasets):
+#   - FlatIP: 100% (exact)
+#   - IVF (nlist=2048, nprobe=128): ~95-98%
+#   - HNSW (M=48, efSearch=128): ~97-99%

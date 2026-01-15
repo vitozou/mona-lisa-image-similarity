@@ -1,0 +1,43 @@
+{
+  "embeddings_dir": "output/experiments/clustering_clip/embeddings/clip",
+  "clusters_path": "output/experiments/clustering_clip/clusters/image_clusters.parquet",
+  "cluster_type": "image",
+  "normalize": true,
+  "metric": "cosine",
+  "similarity_threshold": 0.7,
+  "centroid_stats": {
+    "n_clusters": 111,
+    "embedding_dim": 768,
+    "normalized": true,
+    "cluster_sizes": {
+      "min": 5,
+      "max": 39,
+      "mean": 8.486486486486486,
+      "median": 6.0
+    },
+    "total_clustered_images": 942
+  },
+  "similarity_stats": {
+    "n_clusters": 111,
+    "metric": "cosine",
+    "n_pairs": 6105,
+    "similarity_stats": {
+      "min": 0.16250789165496826,
+      "max": 0.9844314455986023,
+      "mean": 0.5410820841789246,
+      "std": 0.1104973554611206,
+      "median": 0.5421409010887146
+    },
+    "edges_above_threshold": {
+      "0.7": 419
+    }
+  },
+  "threshold_analysis": {
+    "0.5": 4019,
+    "0.6": 1781,
+    "0.7": 419,
+    "0.8": 81,
+    "0.9": 6,
+    "0.95": 1
+  }
+}

@@ -5,6 +5,7 @@ Builds HNSW indexes per day and supports 48-hour sliding window queries
 for finding similar images within a time-bounded window.
 """
 
+import os
 import numpy as np
 import pandas as pd
 import faiss
@@ -19,31 +20,107 @@ logger = logging.getLogger(__name__)
 class HNSWIndexer:
     """
     FAISS HNSW indexer with day-sharded indexes and 48-hour window queries.
-    
+
     Uses IndexHNSWFlat with METRIC_INNER_PRODUCT for normalized embeddings
     (cosine similarity = inner product after L2 normalization).
+
+    Supports optional multi-threaded construction via OpenMP.
     """
-    
+
     def __init__(
         self,
         embedding_dim: int = 768,
         M: int = 32,
         efConstruction: int = 200,
-        efSearch: int = 64
+        efSearch: int = 64,
+        num_threads: Optional[int] = None
     ):
         """
         Initialize HNSW indexer.
-        
+
         Args:
             embedding_dim: Dimension of embeddings (default: 768 for DINOv2-base)
             M: Number of connections per layer in HNSW graph (default: 32)
             efConstruction: Search depth during index construction (default: 200)
             efSearch: Search depth during queries (default: 64)
+            num_threads: OpenMP threads for construction (default: None, uses system default)
         """
         self.embedding_dim = embedding_dim
         self.M = M
         self.efConstruction = efConstruction
         self.efSearch = efSearch
+        self.num_threads = num_threads
+
+        # Set OpenMP threads if specified
+        if num_threads is not None:
+            faiss.omp_set_num_threads(num_threads)
+            logger.info(f"HNSW using {num_threads} OpenMP threads")
+
+    def auto_configure(self, n_vectors: int, target_recall: float = 0.97) -> None:
+        """
+        Auto-configure HNSW parameters based on dataset size and target recall.
+
+        Call this before building indexes to set optimal parameters.
+        Uses heuristics based on HNSW paper and FAISS best practices.
+
+        Args:
+            n_vectors: Expected number of vectors in the dataset
+            target_recall: Target recall rate (0.95 for ~95%, 0.99 for ~99%)
+
+        Example:
+            indexer = HNSWIndexer()
+            indexer.auto_configure(n_vectors=500000, target_recall=0.97)
+        """
+        old_M = self.M
+        old_efConstruction = self.efConstruction
+        old_efSearch = self.efSearch
+
+        # Scale M based on dataset size
+        # Larger datasets benefit from more connections for better recall
+        if n_vectors <= 10000:
+            # Small dataset: default parameters work well
+            self.M = 32
+            self.efConstruction = 200
+        elif n_vectors <= 100000:
+            # Medium dataset: increase M slightly
+            self.M = 32
+            self.efConstruction = 200
+        elif n_vectors <= 500000:
+            # Large dataset: increase M and efConstruction
+            self.M = 48
+            self.efConstruction = 300
+        else:
+            # Very large dataset: maximum parameters
+            self.M = 64
+            self.efConstruction = 400
+
+        # Set efSearch based on target recall
+        # Higher efSearch = higher recall but slower search
+        if target_recall >= 0.99:
+            # ~99% recall: high search effort
+            self.efSearch = 200
+        elif target_recall >= 0.97:
+            # ~97% recall: moderate-high search effort
+            self.efSearch = 128
+        elif target_recall >= 0.95:
+            # ~95% recall: moderate search effort
+            self.efSearch = 64
+        else:
+            # Lower recall acceptable: faster search
+            self.efSearch = 32
+
+        # Auto-detect thread count if not set
+        if self.num_threads is None:
+            cpu_count = os.cpu_count() or 4
+            self.num_threads = cpu_count
+            faiss.omp_set_num_threads(self.num_threads)
+            logger.info(f"Auto-detected {self.num_threads} CPU cores for parallel construction")
+
+        logger.info(
+            f"Auto-configured HNSW for {n_vectors:,} vectors, {target_recall:.0%} target recall: "
+            f"M={self.M} (was {old_M}), efConstruction={self.efConstruction} (was {old_efConstruction}), "
+            f"efSearch={self.efSearch} (was {old_efSearch})"
+        )
     
     def build_day_index(
         self,

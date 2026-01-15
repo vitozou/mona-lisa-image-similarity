@@ -98,6 +98,17 @@ class VizGenerator:
             except Exception as e:
                 logger.warning(f"Failed to generate embedding space viz: {e}")
 
+        # 4. Cluster network (requires super embeddings)
+        super_emb_data = self._load_super_embeddings()
+        if super_emb_data is not None:
+            centroid_meta, cluster_edges, emb_metadata = super_emb_data
+            try:
+                paths = self._generate_cluster_network(centroid_meta, cluster_edges, emb_metadata)
+                if paths:
+                    outputs['cluster_network'] = paths
+            except Exception as e:
+                logger.warning(f"Failed to generate cluster network viz: {e}")
+
         # Summary
         total_files = sum(len(paths) for paths in outputs.values())
         logger.info(f"Generated {total_files} visualization files")
@@ -280,5 +291,79 @@ class VizGenerator:
                 paths.append(path)
             except Exception as e:
                 logger.warning(f"Failed to generate embedding space in {fmt} format: {e}")
+
+        return paths
+
+    def _load_super_embeddings(self):
+        """Load super embedding outputs if available."""
+        # Check for super embeddings directory
+        super_emb_dirs = [
+            self.output_dir / 'super_embeddings',
+        ]
+
+        for super_emb_dir in super_emb_dirs:
+            if not super_emb_dir.exists():
+                continue
+
+            centroid_meta_path = super_emb_dir / 'centroid_metadata.parquet'
+            cluster_edges_path = super_emb_dir / 'cluster_edges.parquet'
+
+            if not centroid_meta_path.exists() or not cluster_edges_path.exists():
+                continue
+
+            try:
+                centroid_meta = pd.read_parquet(centroid_meta_path)
+                cluster_edges = pd.read_parquet(cluster_edges_path)
+
+                # Load embeddings metadata
+                _, emb_metadata = self._load_embeddings()
+
+                if emb_metadata is None:
+                    logger.warning("No embeddings metadata found for cluster network viz")
+                    return None
+
+                logger.info(f"Loaded super embeddings: {len(centroid_meta)} clusters, "
+                            f"{len(cluster_edges)} edges")
+                return centroid_meta, cluster_edges, emb_metadata
+
+            except Exception as e:
+                logger.warning(f"Failed to load super embeddings: {e}")
+
+        return None
+
+    def _generate_cluster_network(
+        self,
+        centroid_metadata: pd.DataFrame,
+        cluster_edges: pd.DataFrame,
+        embeddings_metadata: pd.DataFrame
+    ) -> List[Path]:
+        """Generate cluster similarity network visualization."""
+        from .plots import ClusterNetworkVisualizer
+
+        if self.image_base_dir is None:
+            logger.info("Skipping cluster network viz (no image_base_dir specified)")
+            return []
+
+        viz = ClusterNetworkVisualizer(
+            max_nodes=100,
+            max_edges=200,
+            images_per_node=3
+        )
+        output_path = self.viz_dir / 'cluster_network'
+
+        paths = []
+        for fmt in self.config.formats:
+            try:
+                path = viz.plot(
+                    centroid_metadata=centroid_metadata,
+                    cluster_edges=cluster_edges,
+                    embeddings_metadata=embeddings_metadata,
+                    image_base_dir=self.image_base_dir,
+                    output_path=output_path,
+                    format=fmt
+                )
+                paths.append(path)
+            except Exception as e:
+                logger.warning(f"Failed to generate cluster network in {fmt} format: {e}")
 
         return paths

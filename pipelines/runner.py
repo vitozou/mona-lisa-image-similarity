@@ -266,6 +266,22 @@ class PipelineRunner:
             logger.error("Layer 2 failed")
             return 1
 
+        # Layer 2.5: Super Embeddings (cluster centroids + similarity)
+        super_emb_dir = self.output_dir / 'super_embeddings'
+        similarity_threshold = settings.get('super_embedding_threshold', 0.7)
+        cmd = [
+            sys.executable, '-m', 'pipelines.super_embedding.cli',
+            '--embeddings-dir', str(embeddings_dir),
+            '--clusters', str(clusters_dir / 'image_clusters.parquet'),
+            '--cluster-type', 'image',
+            '--output-dir', str(super_emb_dir),
+            '--similarity-threshold', str(similarity_threshold),
+            '--normalize'
+        ]
+        if run_command(cmd, "Layer 2.5: Computing super embeddings (cluster centroids)") != 0:
+            logger.warning("Layer 2.5 failed (non-critical, continuing)")
+            # Non-critical layer, continue with pipeline
+
         # Layer 3: User Mapping
         user_mapping_dir = self.output_dir / 'user_mapping'
         cmd = [

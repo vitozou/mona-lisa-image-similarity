@@ -101,6 +101,21 @@ Examples:
         help='Resume from existing progress'
     )
 
+    # Multi-GPU and parallel I/O options (opt-in for scaling)
+    parser.add_argument(
+        '--num-gpus',
+        type=int,
+        default=1,
+        help='Number of GPUs for DataParallel (default: 1, single GPU)'
+    )
+
+    parser.add_argument(
+        '--num-workers',
+        type=int,
+        default=0,
+        help='DataLoader workers for parallel image I/O (default: 0, sequential)'
+    )
+
     return parser.parse_args()
 
 
@@ -118,10 +133,21 @@ def main():
     output_dir = (Path(args.output_dir) / args.encoder).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Initialize encoder
+    # Initialize encoder with scaling options
     logger.info(f"Initializing {args.encoder.upper()} encoder...")
+    if args.num_gpus > 1:
+        logger.info(f"Multi-GPU mode: {args.num_gpus} GPUs")
+    if args.num_workers > 0:
+        logger.info(f"Parallel I/O: {args.num_workers} workers")
+
     try:
-        encoder = get_encoder(args.encoder, device=args.device)
+        encoder = get_encoder(
+            args.encoder,
+            device=args.device,
+            batch_size=args.batch_size,
+            num_gpus=args.num_gpus,
+            num_workers=args.num_workers
+        )
     except Exception as e:
         logger.error(f"Failed to initialize encoder: {e}")
         return 1

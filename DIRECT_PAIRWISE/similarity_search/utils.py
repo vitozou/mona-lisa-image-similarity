@@ -41,6 +41,12 @@ group_by_date = _flatip_utils_module.group_by_date
 deduplicate_image_pairs = _flatip_utils_module.deduplicate_image_pairs
 
 
+# Load StreamingShardLoader for memory-efficient loading
+_streaming_loader_path = _coimage_path / "embeddings" / "image" / "streaming_loader.py"
+_streaming_module = _load_module("streaming_loader", _streaming_loader_path)
+StreamingShardLoader = _streaming_module.StreamingShardLoader
+
+
 def load_embeddings_and_metadata(embeddings_dir: Path):
     """
     Load all sharded embeddings and metadata.
@@ -99,12 +105,79 @@ def load_embeddings_and_metadata(embeddings_dir: Path):
     return embeddings, metadata
 
 
+def load_embeddings_streaming(
+    embeddings_dir: Path,
+    window_start: pd.Timestamp = None,
+    window_end: pd.Timestamp = None,
+    use_mmap: bool = True
+):
+    """
+    Load embeddings with optional streaming/window filtering for memory efficiency.
+
+    For large datasets (100K+ images), this function significantly reduces
+    memory usage by:
+    1. Only loading shards that overlap with the time window
+    2. Using memory-mapped arrays (data loaded on-demand)
+
+    Args:
+        embeddings_dir: Directory containing embeddings and shard_manifest.parquet
+        window_start: Optional start of time window (None for all data)
+        window_end: Optional end of time window (None for all data)
+        use_mmap: Use memory-mapped arrays (default: True, recommended for large data)
+
+    Returns:
+        Tuple of (embeddings array, metadata DataFrame)
+
+    Example:
+        # Load only last 48 hours of data
+        end = pd.Timestamp.now()
+        start = end - pd.Timedelta(hours=48)
+        embeddings, metadata = load_embeddings_streaming(
+            embeddings_dir, window_start=start, window_end=end
+        )
+    """
+    import logging
+    logger = logging.getLogger(__name__)
+
+    loader = StreamingShardLoader(embeddings_dir, use_mmap=use_mmap)
+
+    # If time window specified, use streaming loader
+    if window_start is not None and window_end is not None:
+        embeddings, metadata = loader.get_window_data(
+            center_time=window_end,
+            window_hours=int((window_end - window_start).total_seconds() / 3600)
+        )
+    else:
+        # Load all data (fallback to full load)
+        embeddings, metadata = loader.get_all_data()
+
+    # Ensure timestamp is datetime
+    if 'timestamp_utc' in metadata.columns:
+        metadata['timestamp_utc'] = pd.to_datetime(metadata['timestamp_utc'])
+
+    # Use media_id as image_id if image_id doesn't exist
+    if 'image_id' not in metadata.columns and 'media_id' in metadata.columns:
+        metadata['image_id'] = pd.factorize(metadata['media_id'])[0].astype(np.int64)
+
+    # Log memory estimate
+    mem_info = loader.estimate_memory_usage(window_start, window_end)
+    logger.info(
+        f"Loaded {len(embeddings)} embeddings "
+        f"(~{mem_info['total_mb']:.1f} MB, mmap={use_mmap})"
+    )
+
+    return embeddings, metadata
+
+
 __all__ = [
     # FAISS Indexer
     'FlatIPIndexer',
+    # Streaming Loader
+    'StreamingShardLoader',
     # Utilities
     'add_date_key',
     'group_by_date',
     'deduplicate_image_pairs',
     'load_embeddings_and_metadata',
+    'load_embeddings_streaming',
 ]

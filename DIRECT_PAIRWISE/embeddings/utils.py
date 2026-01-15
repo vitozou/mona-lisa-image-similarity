@@ -61,13 +61,22 @@ ENCODERS = {
 }
 
 
-def get_encoder(encoder_type: str, device: str = None):
+def get_encoder(
+    encoder_type: str,
+    device: str = None,
+    batch_size: int = 32,
+    num_gpus: int = 1,
+    num_workers: int = 0
+):
     """
     Factory function to get an encoder by name.
 
     Args:
         encoder_type: One of 'clip', 'dinov2'
         device: Device to use ('cuda', 'cpu', 'mps', or None for auto)
+        batch_size: Default batch size for encoding (default: 32)
+        num_gpus: Number of GPUs for DataParallel (default: 1, single GPU)
+        num_workers: DataLoader workers for parallel I/O (default: 0, sequential)
 
     Returns:
         Encoder instance
@@ -83,10 +92,15 @@ def get_encoder(encoder_type: str, device: str = None):
 
     encoder_class = ENCODERS[encoder_type]
 
+    kwargs = {
+        'batch_size': batch_size,
+        'num_gpus': num_gpus,
+        'num_workers': num_workers
+    }
     if device:
-        return encoder_class(device=device)
-    else:
-        return encoder_class()
+        kwargs['device'] = device
+
+    return encoder_class(**kwargs)
 
 
 __all__ = [

@@ -48,6 +48,55 @@ class IVFIndexer:
         self.is_trained = False
         self._trained_centroids = None
 
+    def auto_configure(self, n_vectors: int, target_recall: float = 0.95) -> None:
+        """
+        Auto-configure nlist and nprobe based on dataset size and target recall.
+
+        Call this before train() to set optimal parameters for your dataset.
+        Uses heuristics based on FAISS best practices:
+        - nlist = 4 * sqrt(N), clamped to [128, 4096]
+        - nprobe based on target recall level
+
+        Args:
+            n_vectors: Expected number of vectors in the dataset
+            target_recall: Target recall rate (0.95 for ~95% recall, 0.99 for ~99%)
+
+        Example:
+            indexer = IVFIndexer()
+            indexer.auto_configure(n_vectors=500000, target_recall=0.95)
+            indexer.train(training_embeddings)
+        """
+        import math
+
+        # Calculate nlist: rule of thumb is 4 * sqrt(N)
+        # Clamp between 128 (minimum for reasonable clustering) and 4096 (memory bound)
+        nlist = int(4 * math.sqrt(n_vectors))
+        nlist = max(128, min(nlist, 4096))
+
+        # Calculate nprobe based on target recall
+        # Higher nprobe = higher recall but slower search
+        if target_recall >= 0.99:
+            # ~99% recall: search 25% of clusters
+            nprobe = max(8, nlist // 4)
+        elif target_recall >= 0.97:
+            # ~97% recall: search 12.5% of clusters
+            nprobe = max(6, nlist // 8)
+        elif target_recall >= 0.95:
+            # ~95% recall: search 6.25% of clusters
+            nprobe = max(4, nlist // 16)
+        else:
+            # Lower recall acceptable: search fewer clusters for speed
+            nprobe = max(2, nlist // 32)
+
+        old_nlist, old_nprobe = self.nlist, self.nprobe
+        self.nlist = nlist
+        self.nprobe = nprobe
+
+        logger.info(
+            f"Auto-configured IVF for {n_vectors:,} vectors, {target_recall:.0%} target recall: "
+            f"nlist={nlist} (was {old_nlist}), nprobe={nprobe} (was {old_nprobe})"
+        )
+
     def train(self, embeddings: np.ndarray) -> None:
         """
         Train the IVF index using k-means clustering.
